@@ -17,3 +17,6 @@ public/THIRD_PARTY_NOTICES.txt
 
 # Local sample images for the AI preview
 preview/samples/
+
+# Store packages
+*.zip

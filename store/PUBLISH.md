@@ -117,7 +117,14 @@ Paste this so the reviewer knows how to try it:
 
 ```text
 No account or login for Vault Tidy itself. Sign in to any Google account that has a few photos in Google Photos, open https://photos.google.com, click the Vault Tidy toolbar icon to open the side panel, and click "Find suggestions". The AI model is bundled (models/), so the first analysis takes a few seconds to start. Vault Tidy never deletes anything; the only optional write is "Put N in a new album (beta)" on the Cleanup list screen.
+
+No remotely hosted code: all JavaScript and WebAssembly ship in the package. The on-device AI uses transformers.js and ONNX Runtime Web; their defaults that would load from cdn.jsdelivr.net or huggingface.co are removed at build time (scripts/noRemoteCode.ts), remote models are disabled, and the runtime loads only from the package's ort/ and assets/ folders, the model only from models/. The extension pages' CSP is script-src 'self' 'wasm-unsafe-eval'.
 ```
+
+**After a "remotely hosted code" (Blue Argon) rejection:** this is what 0.13.0 was rejected for
+on 28 Nov 2026. The library defaults above were still in the bundle, although never used.
+0.13.1 removes them, and the build now fails if a CDN or Hugging Face address reaches the
+package. Paste the paragraph above into the resubmission note as well.
 
 ## 5. Submit
 
