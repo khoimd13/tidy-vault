@@ -1,16 +1,22 @@
 /**
- * Chrome Web Store rule (MV3): no remotely hosted code. Vault Tidy never loads code or models from
- * the internet: the worker points transformers.js and ONNX Runtime at files bundled in the
- * extension (see src/ml/clip/clip.worker.ts). But both libraries ship *defaults* that would:
+ * Chrome Web Store rule (MV3): no remotely hosted code, and no code built from strings. Vault Tidy
+ * never loads code or models from the internet: the worker points transformers.js and ONNX
+ * Runtime at files bundled in the extension (see src/ml/clip/clip.worker.ts). But the libraries
+ * ship things a reviewer flags ("Blue Argon"):
  *
  * - ONNX Runtime falls back to `https://cdn.jsdelivr.net/npm/onnxruntime-web@<v>/dist/` for its
  *   loader (.mjs) and WebAssembly when no local path is set;
- * - transformers.js defaults to downloading models from `https://huggingface.co/`.
+ * - transformers.js defaults to downloading models from `https://huggingface.co/`;
+ * - Emscripten's embind (inside ONNX Runtime) builds some method callers with `new Function`.
+ *   The extension's CSP (script-src 'self' 'wasm-unsafe-eval') already blocks that, so those
+ *   callers can never run here; the AI works without them.
  *
- * Store review flags those strings ("Blue Argon"), so this plugin rewrites them in the final
- * (minified) code to point inside the extension, and the build fails if a remote code host is left.
+ * This plugin rewrites all of that in the final (minified) code, including files copied from
+ * public/, and the build fails if a remote code host or code generation is left.
  */
-import type { Plugin } from 'vite';
+import { readdir, readFile, writeFile } from 'node:fs/promises';
+import { join, relative } from 'node:path';
+import type { Plugin, ResolvedConfig } from 'vite';
 
 /** Hosts that would mean code or models from the internet if they reached the build. */
 export const REMOTE_CODE_HOSTS = [
@@ -39,6 +45,11 @@ const REWRITES: [RegExp, string][] = [
     ),
     '[]',
   ],
+  // embind's `new Function(Object.keys(x), body)`: the same EvalError the CSP would raise.
+  [
+    /(?:new\s+)?Function\(\s*Object\.keys\(\s*[\w$]+\s*\)\s*,\s*[\w$]+\s*\)/g,
+    '(()=>{throw new EvalError("Code generation is disabled in this extension")})',
+  ],
 ];
 
 export function rewriteRemoteDefaults(code: string): string {
@@ -63,36 +74,87 @@ export function findRemoteHosts(code: string): string[] {
   return REMOTE_CODE_HOSTS.filter((host) => code.includes(host));
 }
 
+/** Code generation a reviewer would flag as dynamic code: `eval(` and `Function(`. */
+export function findCodeGeneration(code: string): string[] {
+  const found: string[] = [];
+  if (/(^|[^\w.$])eval\(/.test(code)) found.push('eval(');
+  if (/(^|[^\w.$])Function\(/.test(code)) found.push('Function(');
+  return found;
+}
+
+/** Everything the build does to one shipped script. */
+export function cleanScript(file: string, code: string): string {
+  const out = rewriteRemoteDefaults(code);
+  return WORKER_FILE.test(file) ? stripWorkerUrls(out) : out;
+}
+
+/** Why a shipped script would be rejected as remotely hosted or generated code; empty if fine. */
+export function problems(file: string, code: string): string[] {
+  const left = [...findRemoteHosts(code), ...findCodeGeneration(code)];
+  if (WORKER_FILE.test(file) && new RegExp(ANY_URL.source).test(code)) {
+    left.push('a web address in the AI worker');
+  }
+  return left;
+}
+
+async function walk(dir: string): Promise<string[]> {
+  const out: string[] = [];
+  for (const entry of await readdir(dir, { withFileTypes: true })) {
+    const path = join(dir, entry.name);
+    if (entry.isDirectory()) out.push(...(await walk(path)));
+    else out.push(path);
+  }
+  return out;
+}
+
 export function noRemoteCode(): Plugin {
+  let config: ResolvedConfig | null = null;
   return {
     name: 'vault-tidy:no-remote-code',
     enforce: 'post',
+    configResolved(resolved) {
+      config = resolved;
+    },
     // After minification, so the patterns match the code that ships.
     generateBundle(_options, bundle) {
       for (const [file, item] of Object.entries(bundle)) {
         let code: string | null = null;
-        const clean = (c: string) => {
-          const out = rewriteRemoteDefaults(c);
-          return WORKER_FILE.test(file) ? stripWorkerUrls(out) : out;
-        };
         if (item.type === 'chunk') {
-          item.code = clean(item.code);
+          item.code = cleanScript(file, item.code);
           code = item.code;
         } else if (/\.(m?js)$/.test(file) && typeof item.source === 'string') {
-          item.source = clean(item.source);
+          item.source = cleanScript(file, item.source);
           code = item.source;
         }
         if (code === null) continue;
-        const left = findRemoteHosts(code);
-        if (WORKER_FILE.test(file) && ANY_URL.test(code))
-          left.push('a web address in the AI worker');
-        ANY_URL.lastIndex = 0;
+        const left = problems(file, code);
         if (left.length > 0) {
           this.error(
-            `${file} still references remote code hosts (${left.join(', ')}). ` +
-              'The Chrome Web Store rejects remotely hosted code; see scripts/noRemoteCode.ts.',
+            `${file} still contains ${left.join(', ')}. The Chrome Web Store rejects remotely ` +
+              'hosted or generated code; see scripts/noRemoteCode.ts.',
           );
         }
+      }
+    },
+    // Files copied from public/ (the ONNX Runtime loader) skip the bundle, so the finished
+    // output folder is cleaned and checked as a whole.
+    async closeBundle() {
+      if (!config || config.command !== 'build' || config.build.watch) return;
+      const outDir = config.build.outDir;
+      const bad: string[] = [];
+      for (const path of await walk(outDir).catch(() => [] as string[])) {
+        if (!/\.(m?js)$/.test(path)) continue;
+        const file = relative(outDir, path).replace(/\\/g, '/');
+        const before = await readFile(path, 'utf8');
+        const after = cleanScript(file, before);
+        if (after !== before) await writeFile(path, after);
+        const left = problems(file, after);
+        if (left.length > 0) bad.push(`${file}: ${left.join(', ')}`);
+      }
+      if (bad.length > 0) {
+        throw new Error(
+          `The package still contains remotely hosted or generated code:\n  ${bad.join('\n  ')}`,
+        );
       }
     },
   };

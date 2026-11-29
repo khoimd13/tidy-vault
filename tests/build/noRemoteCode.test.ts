@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
+  findCodeGeneration,
   findRemoteHosts,
   rewriteRemoteDefaults,
   stripWorkerUrls,
@@ -39,5 +40,22 @@ describe('no remotely hosted code in the build', () => {
     expect(stripWorkerUrls('see https://web.dev/cross-origin-isolation-guide/ for more')).toBe(
       'see (see the library documentation) for more',
     );
+  });
+
+  it("replaces embind's generated method callers with the error the CSP would raise", () => {
+    for (const code of [
+      'c=(new Function(Object.keys(k),h))(...Object.values(k))',
+      'n=Function(Object.keys(o),s)(...Object.values(o))',
+    ]) {
+      const out = rewriteRemoteDefaults(code);
+      expect(findCodeGeneration(out)).toEqual([]);
+      expect(out).toContain('throw new EvalError');
+    }
+  });
+
+  it('finds eval and Function constructors, not ordinary names', () => {
+    expect(findCodeGeneration('x=eval("1")')).toEqual(['eval(']);
+    expect(findCodeGeneration('y=new Function("a","return a")')).toEqual(['Function(']);
+    expect(findCodeGeneration('obj.eval(x);isFunction(y);typeof z==="function"')).toEqual([]);
   });
 });
