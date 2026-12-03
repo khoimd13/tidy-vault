@@ -41,6 +41,8 @@ export const zh: Locale = {
     reviewWhileRuns: '扫描期间你就可以开始查看。',
     stopped: '（已停止）',
     scanAgain: '重新扫描',
+    continueScan: '继续扫描',
+    gettingPhotos: '正在获取你的照片…',
     scanChanges: '扫描新增内容',
     scanChangesHint: '只读取上次扫描后新增的照片。',
     scanChangesHintPartial: '先读取上次扫描后新增的照片，再跳到上次停止的位置，扫描剩余部分。',
@@ -71,7 +73,7 @@ export const zh: Locale = {
     clearConfirm: '要清除这台电脑上的所有 Vault Tidy 数据吗？你的照片不会受影响。',
     notConnected: '请重新加载 Google 相册标签页，以便 Vault Tidy 连接。',
     noThumbs:
-      'Vault Tidy 找到了 {n} 张照片，但无法读取缩略图，所以 AI 无法查看。请重新加载 Google 相册标签页后再扫描一次。如果问题仍然存在，说明 Google 相册的页面已更改，Vault Tidy 需要更新。',
+      'Vault Tidy 找到了 {n} 张照片，但 Google 相册没有提供图片。请让 Google 相册标签页保持打开并可见，然后重试。',
     noneLoaded:
       '{n} 张缩略图都无法加载，所以 AI 无法查看。请确认你已在此浏览器中登录 Google 相册，然后重新扫描。',
     aiUnavailable: 'AI 模型不可用，因此只能按画面比例识别屏幕截图。其他类别需要 AI。',

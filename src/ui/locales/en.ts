@@ -40,6 +40,8 @@ export const strings = {
   reviewWhileRuns: 'You can start reviewing while this runs.',
   stopped: ' (stopped)',
   scanAgain: 'Scan again',
+  continueScan: 'Continue scan',
+  gettingPhotos: 'Getting your photos…',
   scanChanges: 'Scan for changes',
   scanChangesHint: 'Reads only photos added since your last scan.',
   scanChangesHintPartial:
@@ -71,7 +73,7 @@ export const strings = {
   clearConfirm: 'Clear all Vault Tidy data on this computer? Your photos are not affected.',
   notConnected: 'Reload the Google Photos tab so Vault Tidy can connect to it.',
   noThumbs:
-    "Vault Tidy found {n} photos but couldn't read their thumbnails, so the AI can't look at them. Reload the Google Photos tab and scan again. If this keeps happening, Google Photos has changed its page and Vault Tidy needs an update.",
+    'Vault Tidy found {n} photos, but Google Photos didn’t hand over their pictures. Keep the Google Photos tab open and visible, then try again.',
   noneLoaded:
     "Couldn't load any of the {n} thumbnails, so the AI can't look at them. Check that you're signed in to Google Photos in this browser, then scan again.",
   aiUnavailable:

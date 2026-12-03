@@ -3,6 +3,7 @@ import {
   addPhotosToNewAlbum,
   buildRequest,
   fetchSizes,
+  fetchThumbLinks,
   parseSizes,
   parseReply,
   readAccount,
@@ -170,5 +171,59 @@ describe('exact sizes (read-only)', () => {
       { rpcid: 'EWgK9e', count: 30 },
     ]);
     expect(sizes.size).toBe(230);
+  });
+});
+
+describe('image links (read-only)', () => {
+  const key = (i: number) => `AF1QipLink${String(i).padStart(4, '0')}`;
+  const link = (k: string) => `https://photos.fife.usercontent.google.com/pw/${k}`;
+
+  it('uses the library list first and asks one by one only for the rest', async () => {
+    const calls: string[] = [];
+    const fetcher = (url: string, init: RequestInit) => {
+      const rpcid = new URL(url).searchParams.get('rpcids') ?? '';
+      calls.push(rpcid);
+      const body = typeof init.body === 'string' ? init.body : '';
+      const [asked] = JSON.parse(
+        (
+          JSON.parse(decodeURIComponent(body.split('&')[0]?.slice(6) ?? '')) as string[][][]
+        )[0]?.[0]?.[1] ?? 'null',
+      ) as [string];
+      const answer =
+        rpcid === 'lcxiM'
+          ? [[0, 1, 2].map((i) => [key(i), [link(key(i))]]), null]
+          : [[asked, [link(asked)]]];
+      return Promise.resolve(new Response(reply(rpcid, answer)));
+    };
+    const links = await fetchThumbLinks([0, 1, 2, 3].map(key), null, {
+      fetcher,
+      session: SESSION,
+      sourcePath: '/',
+      authUser: '1',
+      sleep: () => Promise.resolve(),
+    });
+    expect(calls).toEqual(['lcxiM', 'VrseUb']);
+    expect(links.get(key(3))).toBe(`${link(key(3))}=w224-h224?authuser=1`);
+    expect(links.size).toBe(4);
+  });
+
+  it('gives up quietly when Google keeps refusing', async () => {
+    let calls = 0;
+    const links = await fetchThumbLinks(
+      Array.from({ length: 200 }, (_, i) => key(i)),
+      null,
+      {
+        fetcher: () => {
+          calls += 1;
+          return Promise.resolve(new Response('', { status: 429 }));
+        },
+        session: SESSION,
+        sourcePath: '/',
+        authUser: '0',
+        sleep: () => Promise.resolve(),
+      },
+    );
+    expect(links.size).toBe(0);
+    expect(calls).toBeLessThan(20);
   });
 });

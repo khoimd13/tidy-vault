@@ -66,10 +66,20 @@ function db(): Promise<IDBPDatabase<VaultSchema>> {
   return dbPromise;
 }
 
+/** A tile read before Google drew its picture must not erase the image link known before. */
+export function keepThumb(next: PhotoItem, known: PhotoItem | undefined): PhotoItem {
+  return next.thumbUrl === '' && known?.thumbUrl ? { ...next, thumbUrl: known.thumbUrl } : next;
+}
+
 export async function putItems(items: readonly PhotoItem[]): Promise<void> {
   if (items.length === 0) return;
   const tx = (await db()).transaction('items', 'readwrite');
-  await Promise.all([...items.map((i) => tx.store.put(i)), tx.done]);
+  await Promise.all([
+    ...items.map(async (i) =>
+      tx.store.put(keepThumb(i, i.thumbUrl ? undefined : await tx.store.get(i.id))),
+    ),
+    tx.done,
+  ]);
 }
 
 export async function getAllItems(): Promise<PhotoItem[]> {

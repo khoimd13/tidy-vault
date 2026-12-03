@@ -213,7 +213,13 @@ export function useAnalysis(items: PhotoItem[], fetchThumbs: ThumbFetcher | null
         if (alive.current) publish();
       }
     })();
-  }, [status, items, publish, fetchThumbs]);
+  }, [status, items, publish, fetchThumbs, failedUrls.size === 0]);
+
+  /** Forget failed downloads, so they are tried again. */
+  const retryFailed = useCallback(() => {
+    failedRef.current.clear();
+    publish();
+  }, [publish]);
 
   const reset = useCallback(() => {
     generation.current += 1;
@@ -237,5 +243,5 @@ export function useAnalysis(items: PhotoItem[], fetchThumbs: ThumbFetcher | null
     return { done, total: photos.length, failed, noThumbnail, videosDone };
   }, [items, embeddings, failedUrls]);
 
-  return { status, bank, embeddings, progress, reset };
+  return { status, bank, embeddings, failedUrls, progress, retryFailed, reset };
 }

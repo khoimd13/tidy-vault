@@ -241,7 +241,7 @@ function ScanCard({ vault, i18n }: { vault: Vault; i18n: I18n }) {
         </span>
         <div class="actions">
           <button class="primary" onClick={() => void vault.startScan('update')}>
-            {t('scanChanges')}
+            {t(unfinished ? 'continueScan' : 'scanChanges')}
           </button>
           <button class="link" onClick={() => void vault.startScan('full')}>
             {t('startOver')}
@@ -351,18 +351,29 @@ function AiLine({ vault, i18n }: { vault: Vault; i18n: I18n }) {
   const { status, progress } = vault.ai;
   // The page reader found photos but none of their thumbnails: say so plainly instead of
   // looking like there is nothing to clean up.
+  const retry = (
+    <button class="soft" onClick={vault.retryThumbs}>
+      {t('tryAgain')}
+    </button>
+  );
   if (progress.total === 0 && progress.noThumbnail > 0) {
+    if (vault.findingThumbs || vault.scan.state === 'running') {
+      return <AiSparkle label={t('gettingPhotos')} />;
+    }
     return (
-      <p class="notice" role="alert">
+      <div class="notice stack" role="alert">
         {t('noThumbs', { n: n(progress.noThumbnail) })}
-      </p>
+        {retry}
+      </div>
     );
   }
   if (status.state === 'ready' && progress.done === 0 && progress.failed > 0) {
+    if (vault.findingThumbs) return <AiSparkle label={t('gettingPhotos')} />;
     return (
-      <p class="notice" role="alert">
+      <div class="notice stack" role="alert">
         {t('noneLoaded', { n: n(progress.failed) })}
-      </p>
+        {retry}
+      </div>
     );
   }
   if (status.state === 'unavailable') {
@@ -387,14 +398,24 @@ function AiLine({ vault, i18n }: { vault: Vault; i18n: I18n }) {
     );
   }
   if (progress.done === 0) return null;
+  // Not counted while their image links are still being looked up.
+  const missed = vault.findingThumbs ? 0 : progress.failed + progress.noThumbnail;
   return (
     <p class="ai muted">
       {t('aiDone', {
         n: n(progress.done - progress.videosDone),
         v: n(progress.videosDone),
       })}
-      {progress.failed > 0 && t('aiFailed', { n: n(progress.failed) })}.
+      {missed > 0 && t('aiFailed', { n: n(missed) })}.
       {vault.learnedFrom > 0 && t('tuned', { n: n(vault.learnedFrom) })}
+      {missed > 0 && (
+        <>
+          {' '}
+          <button class="link" onClick={vault.retryThumbs}>
+            {t('tryAgain')}
+          </button>
+        </>
+      )}
     </p>
   );
 }

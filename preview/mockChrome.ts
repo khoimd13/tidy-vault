@@ -101,7 +101,7 @@ function emit(msg: ContentToPanel) {
 function step() {
   if (state !== 'running') return;
   const next = Array.from({ length: Math.min(PER_STEP, TOTAL - seen) }, (_, k) =>
-    fakeItem(seen + k),
+    noThumbs ? { ...fakeItem(seen + k), thumbUrl: '' } : fakeItem(seen + k),
   );
   seen += next.length;
   if (next.length) emit({ type: 'scan/items', items: next });
@@ -142,6 +142,7 @@ function handle(msg: PanelToContent) {
     case 'video/range':
     case 'album/add':
     case 'sizes/fetch':
+    case 'links/fetch':
       break;
   }
   return { ok: true, state, seen };
@@ -210,6 +211,9 @@ function makeFakeVideo(): Promise<string | null> {
   return fakeVideo;
 }
 
+const noThumbs = new URLSearchParams(location.search).has('nothumbs');
+let linkLookups = 0;
+
 async function respond(msg: PanelToContent) {
   const base = handle(msg);
   // No background worker in the preview: say there's no stream, so the panel downloads instead.
@@ -227,6 +231,14 @@ async function respond(msg: PanelToContent) {
   }
   if (msg.type === 'ping') return { ...base, account: pageAccount };
   if (msg.type === 'thumbs/fetch') return { ...base, thumbs: await fetchAsDataUrls(msg.urls) };
+  if (msg.type === 'links/fetch') {
+    // ?nothumbs: tiles come without a picture and the first lookup fails, so "Try again" shows.
+    linkLookups += 1;
+    if (linkLookups === 1) return { ...base, links: {} };
+    // A real image file: the AI worker can't read the SVG stand-ins.
+    const links = Object.fromEntries(msg.mediaKeys.map((id) => [id, `/icons/icon-128.png?${id}`]));
+    return { ...base, links };
+  }
   if (msg.type === 'sizes/fetch') {
     // Pretend Google knows the size of every other photo (to show partly-exact totals).
     const sizes: Record<string, { size: number; spaceTaken: number }> = {};
@@ -247,6 +259,10 @@ async function respond(msg: PanelToContent) {
 const params = new URLSearchParams(location.search);
 const onPhotos = params.get('photos') !== 'no';
 if (params.get('welcome') === 'no') storage.set('welcomed', true);
+// ?unfinished: an earlier scan stopped part-way, so the panel offers to continue it.
+if (params.has('unfinished')) {
+  storage.set('scanProgress:2', { path: '/', top: 900, finished: false, seen: 438, at: 1 });
+}
 // ?switched: the panel last showed another account, so it switches on the first ping.
 const pageAccount = { id: '2', email: 'you@example.com' };
 if (params.has('switched')) {

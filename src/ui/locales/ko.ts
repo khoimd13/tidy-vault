@@ -41,6 +41,8 @@ export const ko: Locale = {
     reviewWhileRuns: '진행되는 동안 검토를 시작해도 돼요.',
     stopped: ' (중지됨)',
     scanAgain: '다시 스캔',
+    continueScan: '이어서 스캔',
+    gettingPhotos: '사진을 가져오는 중…',
     scanChanges: '변경사항 스캔',
     scanChangesHint: '지난 스캔 이후 추가된 사진만 읽어요.',
     scanChangesHintPartial:
@@ -72,7 +74,7 @@ export const ko: Locale = {
     clearConfirm: '이 컴퓨터의 Vault Tidy 데이터를 모두 지울까요? 사진에는 영향이 없어요.',
     notConnected: 'Vault Tidy가 연결할 수 있도록 Google Photos 탭을 새로고침하세요.',
     noThumbs:
-      'Vault Tidy가 사진 {n}개를 찾았지만 미리보기 이미지를 읽지 못해서 AI가 볼 수 없어요. Google Photos 탭을 새로고침하고 다시 스캔하세요. 계속 이런다면 Google Photos 페이지가 바뀐 것이라 Vault Tidy 업데이트가 필요해요.',
+      '사진 {n}장을 찾았지만 Google Photos에서 이미지를 받지 못했어요. Google Photos 탭을 열어 화면에 보이게 둔 다음 다시 시도하세요.',
     noneLoaded:
       '미리보기 이미지 {n}개를 하나도 불러오지 못해서 AI가 볼 수 없어요. 이 브라우저에서 Google Photos에 로그인되어 있는지 확인한 다음 다시 스캔하세요.',
     aiUnavailable:

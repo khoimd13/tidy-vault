@@ -11,6 +11,7 @@ import { DEFAULT_SCAN_OPTIONS, Scanner } from '../scan/scanner';
 import {
   addPhotosToNewAlbum,
   fetchSizes,
+  fetchThumbLinks,
   readAccount,
   readSession,
 } from '../source/googlePhotosApi';
@@ -107,6 +108,8 @@ async function pass(
           at: Date.now(),
         });
       },
+      // Google draws nothing in a tab nobody can see, so wait until it is visible again.
+      hidden: () => document.visibilityState === 'hidden',
       sleep,
       onItems: (items) => {
         for (const i of items) found.set(i.id, i);
@@ -247,6 +250,24 @@ if (!alreadyLoaded)
         } catch (err) {
           console.warn('Vault Tidy: exact sizes failed', err);
           sendResponse({ ...status(), sizes: {}, sizesError: String(err) });
+        }
+      })();
+      return true;
+    }
+    if (msg.type === 'links/fetch') {
+      void (async () => {
+        try {
+          const links = await fetchThumbLinks(msg.mediaKeys, msg.newest, {
+            fetcher: (url, init) => fetch(url, init),
+            session: readSession(pageScripts()),
+            sourcePath: location.pathname,
+            authUser: /^\/u\/(\d+)/.exec(location.pathname)?.[1] ?? '0',
+            sleep,
+          });
+          sendResponse({ ...status(), links: Object.fromEntries(links) });
+        } catch (err) {
+          console.warn('Vault Tidy: image links failed', err);
+          sendResponse({ ...status(), links: {} });
         }
       })();
       return true;

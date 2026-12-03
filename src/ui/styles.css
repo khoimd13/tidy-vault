@@ -172,14 +172,6 @@ a:focus-visible {
   flex-wrap: wrap;
 }
 
-.sticky {
-  position: sticky;
-  top: 0;
-  background: var(--bg);
-  padding: 8px 0;
-  z-index: 1;
-}
-
 progress {
   width: 100%;
   accent-color: var(--accent);
@@ -580,10 +572,6 @@ details summary {
 
 .promises li::marker {
   color: var(--accent);
-}
-
-.sticky {
-  background: var(--bg);
 }
 
 /* Secondary actions on cards: tinted, not filled. */
@@ -1266,4 +1254,35 @@ button.soft:hover:not(:disabled) {
   width: 96px;
   height: 96px;
   margin: -12px 0 -6px -12px;
+}
+
+/* Title, Back and actions of a list: always in view. Covers the screen's own padding. */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  margin: -16px -16px 0;
+  padding: 12px 16px;
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+}
+
+.topbar .actions {
+  margin-top: 10px;
+}
+
+.topbar .link,
+.topbar .muted {
+  flex: none;
+  white-space: nowrap;
+}
+
+.topbar h2 {
+  font-size: 16px;
+  line-height: 1.25;
+  text-align: center;
+}
+
+.notice.stack {
+  align-items: flex-start;
 }

@@ -97,19 +97,17 @@ export function Review({ vault, toast, categoryId, group, onBack }: Props) {
 
   return (
     <main class="screen">
-      <header class="row">
-        <button class="link" onClick={onBack}>
-          {t('back')}
-        </button>
-        <h2 tabIndex={-1}>{name}</h2>
-        <span class="muted">{t('selected', { n: n(count) })}</span>
-      </header>
-
-      {suggestions.length === 0 ? (
-        <p class="empty">{t('nothingLeft')}</p>
-      ) : (
-        <>
-          <div class="actions sticky">
+      {/* Stays in view while the list scrolls, so Back and the actions are always at hand. */}
+      <div class="topbar">
+        <header class="row">
+          <button class="link" onClick={onBack}>
+            {t('back')}
+          </button>
+          <h2 tabIndex={-1}>{name}</h2>
+          <span class="muted">{t('selected', { n: n(count) })}</span>
+        </header>
+        {suggestions.length > 0 && (
+          <div class="actions">
             <button class="primary" disabled={count === 0} onClick={() => void act('clutter')}>
               {count > 0 ? t('addN', { n: n(count) }) : t('add')}
             </button>
@@ -119,10 +117,17 @@ export function Review({ vault, toast, categoryId, group, onBack }: Props) {
             <button class="link" onClick={selectAllOrNone}>
               {count > 0 ? t('clearSelection') : t('selectAll')}
             </button>
-            <span class="muted shortcuts" aria-hidden="true">
-              {t('shortcuts')}
-            </span>
           </div>
+        )}
+      </div>
+
+      {suggestions.length === 0 ? (
+        <p class="empty">{t('nothingLeft')}</p>
+      ) : (
+        <>
+          <span class="muted shortcuts" aria-hidden="true">
+            {t('shortcuts')}
+          </span>
 
           <Tip id="review" text={t('tipReview', { button: t('add') })} />
 

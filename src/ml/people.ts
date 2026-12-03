@@ -5,7 +5,7 @@
  * their group (near-duplicates excepted: another copy stays). No separate face detector: the photo
  * is compared with descriptions of people and of everything else, using the vector already stored.
  */
-import { poorQualityScore, type Quality } from './quality';
+import { isEmptyImage, type Quality } from './quality';
 import { dot, LOGIT_SCALE, normalize, type TextBank } from './zeroShot';
 
 export const PEOPLE_PROMPTS: readonly string[] = [
@@ -63,12 +63,16 @@ export function peopleProbability(vec: Float32Array, bank: TextBank): number {
   return prob;
 }
 
-/** A face you can actually see: a blurry or dark photo of someone does not count. */
+/**
+ * A face you can actually see. Only the model decides this (a badly blurred face already falls
+ * below FACE_AT), plus the empty/very dark check: measured sharpness is unreliable here, because a
+ * perfectly good selfie in dim light has little fine detail in a small thumbnail.
+ */
 export function showsClearFace(
   vec: Float32Array,
   quality: Quality | null,
   bank: TextBank,
 ): boolean {
-  if (quality && poorQualityScore(quality) >= 0.5) return false;
+  if (quality && isEmptyImage(quality)) return false;
   return peopleProbability(vec, bank) >= FACE_AT;
 }

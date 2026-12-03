@@ -53,7 +53,9 @@ export type PanelToContent =
   /** Create a new private album with these photos (the only write; never deletes anything). */
   | { type: 'album/add'; name: string; mediaKeys: string[] }
   /** Look up exact file sizes (read-only). */
-  | { type: 'sizes/fetch'; mediaKeys: string[] };
+  | { type: 'sizes/fetch'; mediaKeys: string[] }
+  /** Look up image links for photos whose tile had no picture (read-only). */
+  | { type: 'links/fetch'; mediaKeys: string[]; newest: number | null };
 
 /** The content script's reply to every PanelToContent message. */
 export interface PanelResponse {
@@ -76,6 +78,8 @@ export interface PanelResponse {
   sizes?: Record<string, { size: number | null; spaceTaken: number | null }>;
   /** Only on `sizes/fetch`: why no exact sizes came back, when that happens. */
   sizesError?: string;
+  /** Only on `links/fetch`: image link per media key, for those found. */
+  links?: Record<string, string>;
   /** Only on `album/add`. */
   album?:
     | { ok: true; name: string; added: number; verifiedCount: number | null }
@@ -86,7 +90,7 @@ export interface PanelResponse {
 export type ContentToPanel =
   | { type: 'scan/items'; items: PhotoItem[] }
   | { type: 'scan/progress'; seen: number; state: ScanState }
-  | { type: 'scan/done'; seen: number; reason: 'end' | 'caught-up' | 'cancelled' }
+  | { type: 'scan/done'; seen: number; reason: 'end' | 'caught-up' | 'cancelled' | 'stalled' }
   | { type: 'scan/error'; message: string }
   | { type: 'video/progress'; id: string; loaded: number; total: number | null };
 
@@ -102,6 +106,7 @@ const PANEL_TYPES = new Set<string>([
   'video/range',
   'album/add',
   'sizes/fetch',
+  'links/fetch',
 ]);
 const CONTENT_TYPES = new Set<string>([
   'scan/items',

@@ -41,6 +41,8 @@ export const vi: Locale = {
     reviewWhileRuns: 'Bạn có thể xem gợi ý ngay trong lúc quét.',
     stopped: ' (đã dừng)',
     scanAgain: 'Quét lại',
+    continueScan: 'Quét tiếp',
+    gettingPhotos: 'Đang lấy ảnh của bạn…',
     scanChanges: 'Quét phần mới',
     scanChangesHint: 'Chỉ đọc những ảnh thêm vào từ lần quét trước.',
     scanChangesHintPartial:
@@ -72,7 +74,7 @@ export const vi: Locale = {
     clearConfirm: 'Xoá toàn bộ dữ liệu Vault Tidy trên máy này? Ảnh của bạn không bị ảnh hưởng.',
     notConnected: 'Hãy tải lại thẻ Google Photos để Vault Tidy kết nối được.',
     noThumbs:
-      'Vault Tidy tìm thấy {n} ảnh nhưng không đọc được ảnh thu nhỏ, nên AI không xem được. Hãy tải lại thẻ Google Photos rồi quét lại. Nếu vẫn bị, có thể Google Photos đã đổi giao diện và Vault Tidy cần được cập nhật.',
+      'Vault Tidy tìm thấy {n} ảnh nhưng Google Photos chưa đưa ảnh thu nhỏ. Hãy để thẻ Google Photos mở và hiện trên màn hình, rồi thử lại.',
     noneLoaded:
       'Không tải được ảnh thu nhỏ nào trong {n} ảnh, nên AI không xem được. Hãy kiểm tra bạn đã đăng nhập Google Photos trên trình duyệt này rồi quét lại.',
     aiUnavailable:

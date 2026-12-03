@@ -232,3 +232,61 @@ export async function fetchSizes(
   }
   return out;
 }
+
+// ---------------------------------------------------------------------------------------------
+// Image links (READ-ONLY), for photos whose tile had no picture yet. `lcxiM` lists the library by
+// date (up to 500 photos with their image link per call); `VrseUb` describes one photo, for those
+// the list doesn't have (e.g. in someone else's album).
+
+const LINK_PAGES = 4;
+const LINKS_AT_ONCE = 4;
+
+export interface LinkDeps extends Omit<AlbumDeps, 'onProgress'> {
+  /** Which signed-in account the page shows ("0", "1", …); image links need it. */
+  authUser: string;
+}
+
+/** Image links by media key; `newest` is when the newest of these photos was taken (ms). */
+export async function fetchThumbLinks(
+  mediaKeys: readonly string[],
+  newest: number | null,
+  deps: LinkDeps,
+): Promise<Map<string, string>> {
+  const missing = new Set(mediaKeys.filter((k) => MEDIA_KEY.test(k)));
+  const out = new Map<string, string>();
+  const call = (rpcid: string, data: unknown) =>
+    rpc(deps.fetcher, deps.session, rpcid, data, deps.sourcePath);
+  const found = (key: unknown, link: unknown): boolean => {
+    if (typeof key !== 'string' || !missing.has(key) || typeof link !== 'string' || !link) {
+      return false;
+    }
+    missing.delete(key);
+    out.set(key, `${link.replace(/=[^/=]*$/, '')}=w224-h224?authuser=${deps.authUser}`);
+    return true;
+  };
+
+  // A day of margin: dates read from the page are local time.
+  const before = newest === null ? null : newest + 24 * 60 * 60_000;
+  let page: unknown = null;
+  for (let i = 0; i < LINK_PAGES && missing.size > 0; i++) {
+    const reply = await call('lcxiM', [page, before, 500, null, 1, 1, 1]).catch(() => null);
+    const rows = at(reply, 0);
+    if (!Array.isArray(rows)) break;
+    const hits = rows.filter((row) => found(at(row, 0), at(row, 1, 0))).length;
+    page = at(reply, 1);
+    if (hits === 0 || typeof page !== 'string' || !page) break;
+    await deps.sleep(200);
+  }
+
+  const rest = [...missing];
+  let failures = 0;
+  const worker = async () => {
+    // Stop early when Google keeps refusing, instead of asking hundreds of times.
+    for (let key = rest.shift(); key !== undefined && failures < 10; key = rest.shift()) {
+      const reply = await call('VrseUb', [key, null, null, null, null]).catch(() => null);
+      if (!found(key, at(reply, 0, 1, 0))) failures += 1;
+    }
+  };
+  await Promise.all(Array.from({ length: LINKS_AT_ONCE }, worker));
+  return out;
+}

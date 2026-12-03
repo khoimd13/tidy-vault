@@ -41,6 +41,8 @@ export const ja: Locale = {
     reviewWhileRuns: '処理中でも確認を始められます。',
     stopped: '（停止）',
     scanAgain: '再スキャン',
+    continueScan: 'スキャンを続ける',
+    gettingPhotos: '写真を取得しています…',
     scanChanges: '変更をスキャン',
     scanChangesHint: '前回のスキャン以降に追加された写真だけを読み込みます。',
     scanChangesHintPartial:
@@ -73,7 +75,7 @@ export const ja: Locale = {
       'このパソコン上の Vault Tidy のデータをすべて消去しますか？写真には影響しません。',
     notConnected: 'Vault Tidy が接続できるよう、Google フォトのタブを再読み込みしてください。',
     noThumbs:
-      'Vault Tidy は {n} 枚の写真を見つけましたが、サムネイルを読み込めなかったため AI が確認できません。Google フォトのタブを再読み込みして、もう一度スキャンしてください。何度も起きる場合は、Google フォトのページが変わったため Vault Tidy の更新が必要です。',
+      '{n} 枚の写真が見つかりましたが、Google フォトから画像を取得できませんでした。Google フォトのタブを開いて表示したまま、もう一度お試しください。',
     noneLoaded:
       '{n} 枚のサムネイルを 1 枚も読み込めなかったため、AI が確認できません。このブラウザで Google フォトにログインしていることを確認してから、もう一度スキャンしてください。',
     aiUnavailable:

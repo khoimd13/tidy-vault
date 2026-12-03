@@ -7,6 +7,8 @@ export interface ScanDeps {
   scrollStep(): void;
   /** True when the grid can't scroll any further (the real end of the library or album). */
   atEnd(): boolean;
+  /** True while the page isn't visible; the scan waits, because nothing gets drawn then. */
+  hidden?(): boolean;
   sleep(ms: number): Promise<void>;
   onItems(items: PhotoItem[]): void;
   onProgress(seen: number, state: ScanState): void;
@@ -48,7 +50,8 @@ export const DEFAULT_SCAN_OPTIONS: ScanOptions = {
   knownStopSteps: 3,
 };
 
-export type ScanEnd = 'end' | 'caught-up' | 'cancelled';
+/** stalled: nothing more appeared, but the bottom wasn't reached, so the scan can be continued. */
+export type ScanEnd = 'end' | 'caught-up' | 'cancelled' | 'stalled';
 
 /** Scrolls through the grid, reporting each new item once. Supports pause, resume and cancel. */
 export class Scanner {
@@ -102,6 +105,10 @@ export class Scanner {
         await new Promise<void>((resolve) => (this.wake = resolve));
         continue;
       }
+      if (this.deps.hidden?.()) {
+        await this.deps.sleep(1000);
+        continue;
+      }
 
       // New photos, plus photos seen before without a thumbnail that now have one (Google loads
       // images lazily, so the first reading of a tile can be empty).
@@ -133,7 +140,7 @@ export class Scanner {
       const atEnd = this.deps.atEnd();
       if ((atEnd && idle >= this.opts.maxIdleSteps) || idle >= this.opts.maxIdleBeforeEnd) {
         this.setState('done');
-        return 'end';
+        return atEnd ? 'end' : 'stalled';
       }
       this.deps.scrollStep();
       const backoff = atEnd ? 0 : Math.min(this.opts.maxBackoffMs, idle * this.opts.backoffMs);

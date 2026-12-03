@@ -8,6 +8,15 @@ describe('store', () => {
     await store.clearAll();
   });
 
+  it('keeps a known image link when the photo is read again without one', async () => {
+    const full = photo('thumbless');
+    await store.putItems([full]);
+    await store.putItems([{ ...full, thumbUrl: '', label: 'again' }]);
+    const saved = (await store.getAllItems()).find((i) => i.id === 'thumbless');
+    expect(saved).toMatchObject({ thumbUrl: full.thumbUrl, label: 'again' });
+    await store.clearAll();
+  });
+
   it('saves items without duplicates', async () => {
     await store.putItems([photo('a'), photo('b')]);
     await store.putItems([photo('a', { takenAt: '2020-01-01' })]);

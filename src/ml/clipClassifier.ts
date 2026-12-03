@@ -18,6 +18,8 @@ export interface Analysis {
 const MIN_CLUTTER = 0.3;
 /** Poor-quality score at which a photo the AI sees as a memory is still offered as "not sure". */
 const POOR_ENOUGH_ALONE = 0.9;
+/** How sure the model must be that a photo with a clear face is blurry. */
+const FACE_BLUR_AT = 0.4;
 /** Confidence for images with essentially nothing to see (blank, very dark, washed out). */
 const EMPTY_SCORE = 0.9;
 
@@ -45,10 +47,16 @@ function capitalize(text: string): string {
   return text.charAt(0).toUpperCase() + text.slice(1);
 }
 
-/** Photos with a clear face are usually kept: never High, so never ticked in advance. */
+/**
+ * Photos with a clear face are usually kept: never High, so never ticked in advance. They only
+ * count as blurry when the model sees the blur too, not just the sharpness measurement.
+ */
 function holdBackFaces(scores: CategoryScore[], analysis: Analysis, bank: TextBank) {
   if (scores.length === 0 || !showsClearFace(analysis.vec, analysis.quality, bank)) return scores;
-  return scores.map((s): CategoryScore => ({
+  const blurry = cachedZeroShot(analysis.vec, bank).find((r) => r.categoryId === 'blurry');
+  const seenBlurry = (blurry?.prob ?? 0) >= FACE_BLUR_AT;
+  const kept = scores.filter((s) => s.categoryId !== 'blurry' || seenBlurry);
+  return kept.map((s): CategoryScore => ({
     ...s,
     score: Math.min(s.score, FACE_MAX_SCORE),
     reasons: [...s.reasons, 'Shows a face'],

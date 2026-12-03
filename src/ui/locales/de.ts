@@ -42,6 +42,8 @@ export const de: Locale = {
     reviewWhileRuns: 'Du kannst schon mit dem Prüfen anfangen, während das läuft.',
     stopped: ' (gestoppt)',
     scanAgain: 'Neu scannen',
+    continueScan: 'Scan fortsetzen',
+    gettingPhotos: 'Deine Fotos werden geladen…',
     scanChanges: 'Nach Neuem suchen',
     scanChangesHint: 'Liest nur Fotos, die seit dem letzten Scan hinzugekommen sind.',
     scanChangesHintPartial:
@@ -75,7 +77,7 @@ export const de: Locale = {
       'Alle Vault Tidy-Daten auf diesem Computer löschen? Deine Fotos sind davon nicht betroffen.',
     notConnected: 'Lade den Google Photos-Tab neu, damit Vault Tidy sich verbinden kann.',
     noThumbs:
-      'Vault Tidy hat {n} Fotos gefunden, konnte aber ihre Vorschaubilder nicht lesen, daher kann die KI sie nicht ansehen. Lade den Google Photos-Tab neu und scanne noch einmal. Wenn das immer wieder passiert, hat Google Photos seine Seite geändert und Vault Tidy braucht ein Update.',
+      'Vault Tidy hat {n} Fotos gefunden, aber Google Photos hat die Bilder nicht geliefert. Lass den Google-Photos-Tab offen und sichtbar und versuche es noch einmal.',
     noneLoaded:
       'Keines der {n} Vorschaubilder konnte geladen werden, daher kann die KI sie nicht ansehen. Prüfe, ob du in diesem Browser bei Google Photos angemeldet bist, und scanne dann noch einmal.',
     aiUnavailable:

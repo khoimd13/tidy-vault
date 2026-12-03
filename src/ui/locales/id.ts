@@ -41,6 +41,8 @@ export const id: Locale = {
     reviewWhileRuns: 'Anda bisa mulai meninjau selagi proses ini berjalan.',
     stopped: ' (dihentikan)',
     scanAgain: 'Pindai lagi',
+    continueScan: 'Lanjutkan pemindaian',
+    gettingPhotos: 'Mengambil foto Anda…',
     scanChanges: 'Pindai perubahan',
     scanChangesHint: 'Hanya membaca foto yang ditambahkan sejak pemindaian terakhir.',
     scanChangesHintPartial:
@@ -72,7 +74,7 @@ export const id: Locale = {
     clearConfirm: 'Hapus semua data Vault Tidy di komputer ini? Foto Anda tidak terpengaruh.',
     notConnected: 'Muat ulang tab Google Photos agar Vault Tidy bisa terhubung.',
     noThumbs:
-      'Vault Tidy menemukan {n} foto tetapi tidak bisa membaca thumbnail-nya, jadi AI tidak bisa melihatnya. Muat ulang tab Google Photos lalu pindai lagi. Jika terus terjadi, berarti Google Photos telah mengubah halamannya dan Vault Tidy perlu diperbarui.',
+      'Vault Tidy menemukan {n} foto, tetapi Google Photos belum memberikan gambarnya. Biarkan tab Google Photos terbuka dan terlihat, lalu coba lagi.',
     noneLoaded:
       'Tidak ada satu pun dari {n} thumbnail yang bisa dimuat, jadi AI tidak bisa melihatnya. Pastikan Anda sudah login ke Google Photos di browser ini, lalu pindai lagi.',
     aiUnavailable:

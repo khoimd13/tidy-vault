@@ -57,6 +57,12 @@ recognises screenshots by their shape.
 3. **Cleanup list** holds what you confirmed. Copy the links or export a CSV, then remove the
    photos yourself in Google Photos (the list has a short guide).
 
+   **Photos without a picture:** Google Photos only draws pictures while its tab is visible and the
+   computer keeps up. The scan waits while the tab is hidden, and photos found without a picture
+   (or whose link stopped working) get their image link by asking Google Photos directly
+   (`fetchThumbLinks`, read-only). A scan that stalls before the bottom counts as unfinished, so the
+   panel offers **Continue scan**.
+
 ## How the AI works
 
 - **Model:** CLIP ViT-B/32 (`Xenova/clip-vit-base-patch32`, 8-bit), run with transformers.js and
@@ -69,8 +75,9 @@ recognises screenshots by their shape.
   the best-matching one, and its closest sentence is shown as the reason. A phone-screen shape
   and age nudge confidence up.
 - **People:** photos that clearly show a face (same image vectors, compared with descriptions of
-  people; `src/ml/people.ts`) are never ticked in advance and come last in their group. Blurry or
-  dark photos where no face can be made out, and near-duplicates, are not held back.
+  people; `src/ml/people.ts`) are never ticked in advance and come last in their group. They
+  only count as blurry when the model sees the blur too: a good selfie in dim light measures as soft.
+  Photos where no face can be made out, and near-duplicates, are not held back.
 - **Image quality:** sharpness (variance of the Laplacian), brightness and contrast are measured
   on each 224 px thumbnail. Clearly blurry, dark or empty images go to their own group; a
   photo the AI sees as a memory but that measures very poor is only offered as "not sure".

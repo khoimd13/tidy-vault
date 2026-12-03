@@ -42,6 +42,8 @@ export const fr: Locale = {
     reviewWhileRuns: 'Vous pouvez commencer à examiner pendant l’analyse.',
     stopped: ' (arrêtée)',
     scanAgain: 'Relancer l’analyse',
+    continueScan: 'Continuer l’analyse',
+    gettingPhotos: 'Récupération de vos photos…',
     scanChanges: 'Chercher les nouveautés',
     scanChangesHint: 'Lit uniquement les photos ajoutées depuis la dernière analyse.',
     scanChangesHintPartial:
@@ -76,7 +78,7 @@ export const fr: Locale = {
       'Effacer toutes les données Vault Tidy sur cet ordinateur ? Vos photos ne sont pas concernées.',
     notConnected: 'Actualisez l’onglet Google Photos pour que Vault Tidy puisse s’y connecter.',
     noThumbs:
-      'Vault Tidy a trouvé {n} photos mais n’a pas pu lire leurs miniatures, donc l’IA ne peut pas les examiner. Actualisez l’onglet Google Photos et relancez l’analyse. Si le problème persiste, Google Photos a modifié sa page et Vault Tidy doit être mis à jour.',
+      'Vault Tidy a trouvé {n} photos, mais Google Photos n’a pas fourni les images. Gardez l’onglet Google Photos ouvert et visible, puis réessayez.',
     noneLoaded:
       'Aucune des {n} miniatures n’a pu être chargée, donc l’IA ne peut pas les examiner. Vérifiez que vous êtes connecté à Google Photos dans ce navigateur, puis relancez l’analyse.',
     aiUnavailable:

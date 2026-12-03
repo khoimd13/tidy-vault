@@ -121,7 +121,9 @@ describe('Scanner', () => {
 
   it('gives up if nothing new appears for very long, even before the end', async () => {
     const { deps } = fakePage([['a'], ...Array.from({ length: 30 }, () => [] as string[]), ['z']]);
-    await expect(new Scanner(deps, { ...opts, maxIdleBeforeEnd: 5 }).run()).resolves.toBe('end');
+    await expect(new Scanner(deps, { ...opts, maxIdleBeforeEnd: 5 }).run()).resolves.toBe(
+      'stalled',
+    );
   });
 
   it('stops "check for new photos" once only known photos are on screen', async () => {
@@ -139,5 +141,14 @@ describe('Scanner', () => {
     await expect(scanner.run()).rejects.toThrow('already in progress');
     scanner.cancel();
     await first;
+  });
+
+  it('waits while the page is hidden instead of scrolling past photos', async () => {
+    const { deps, received } = fakePage([['a'], ['b']]);
+    let waits = 0;
+    const scanner = new Scanner({ ...deps, hidden: () => ++waits <= 50 }, opts);
+    await expect(scanner.run()).resolves.toBe('end');
+    expect(waits).toBeGreaterThan(50);
+    expect(received.map((i) => i.id)).toEqual(['a', 'b']);
   });
 });

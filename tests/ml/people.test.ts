@@ -18,15 +18,17 @@ const bank: TextBank = {
 };
 const sharp = { sharpness: 400, brightness: 120, contrast: 50 };
 const blurry = { sharpness: 5, brightness: 120, contrast: 50 };
+const dark = { sharpness: 5, brightness: 8, contrast: 5 };
 const face: Analysis = { vec: v(0.8, 0.6, 0), quality: sharp };
 const noFace: Analysis = { vec: v(0.8, 0, 0.6), quality: sharp };
 const now = new Date('2026-01-01');
 
 describe('photos with a clear face', () => {
-  it('are recognised, unless too blurry to see the face', () => {
+  it('are recognised, also when dim light measures as blurry, but not when very dark', () => {
     expect(showsClearFace(face.vec, sharp, bank)).toBe(true);
     expect(showsClearFace(noFace.vec, sharp, bank)).toBe(false);
-    expect(showsClearFace(face.vec, blurry, bank)).toBe(false);
+    expect(showsClearFace(face.vec, blurry, bank)).toBe(true);
+    expect(showsClearFace(face.vec, dark, bank)).toBe(false);
   });
 
   it('are never High and say why, while the same photo without a face is', () => {
@@ -41,6 +43,21 @@ describe('photos with a clear face', () => {
     expect(withFace?.score).toBeLessThanOrEqual(FACE_MAX_SCORE);
     expect(withFace?.reasons).toContain('Shows a face');
     expect(toConfidence(c.score(photo('n'), now)[0]?.score ?? 0)).toBe('high');
+  });
+
+  it('are not called blurry by the measurement alone', () => {
+    // A good selfie in dim light: the model sees people, the thumbnail has little fine detail.
+    const selfie: Analysis = { vec: v(0, 1, 0.3), quality: blurry };
+    const place: Analysis = { vec: v(0, 0, 1), quality: blurry };
+    const c = createClipClassifier(
+      bank,
+      new Map([
+        ['s', selfie],
+        ['p', place],
+      ]),
+    );
+    expect(c.score(photo('s'), now)).toEqual([]);
+    expect(c.score(photo('p'), now)[0]?.categoryId).toBe('blurry');
   });
 
   it('do not hold back near-duplicates', () => {

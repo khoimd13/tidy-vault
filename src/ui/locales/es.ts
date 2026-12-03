@@ -42,6 +42,8 @@ export const es: Locale = {
     reviewWhileRuns: 'Puedes empezar a revisar mientras tanto.',
     stopped: ' (detenido)',
     scanAgain: 'Volver a analizar',
+    continueScan: 'Continuar análisis',
+    gettingPhotos: 'Obteniendo tus fotos…',
     scanChanges: 'Buscar cambios',
     scanChangesHint: 'Solo lee las fotos añadidas desde el último análisis.',
     scanChangesHintPartial:
@@ -75,7 +77,7 @@ export const es: Locale = {
     notConnected:
       'Vuelve a cargar la pestaña de Google Fotos para que Vault Tidy pueda conectarse.',
     noThumbs:
-      'Vault Tidy encontró {n} fotos, pero no pudo leer sus miniaturas, así que la IA no puede verlas. Vuelve a cargar la pestaña de Google Fotos y analiza de nuevo. Si sigue pasando, Google Fotos cambió su página y Vault Tidy necesita una actualización.',
+      'Vault Tidy encontró {n} fotos, pero Google Fotos no entregó las imágenes. Mantén la pestaña de Google Fotos abierta y visible, y vuelve a intentarlo.',
     noneLoaded:
       'No se pudo cargar ninguna de las {n} miniaturas, así que la IA no puede verlas. Comprueba que hayas iniciado sesión en Google Fotos en este navegador y vuelve a analizar.',
     aiUnavailable:

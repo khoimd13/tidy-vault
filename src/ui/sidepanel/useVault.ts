@@ -15,10 +15,12 @@ import {
 } from '../../shared/messages';
 import type { Decision, DecisionKind, PhotoItem, ScanState, Suggestion } from '../../shared/types';
 import * as store from '../../store/db';
+import type { ScanEnd } from '../../scan/scanner';
 import { buildCleanupList } from '../../suggest/cleanupList';
 import { buildSuggestions, groupSuggestions } from '../../suggest/suggestions';
 import {
   addToNewAlbumViaTab,
+  fetchLinksViaTab,
   fetchSizesViaTab,
   fetchThumbsViaTab,
   fetchVideoViaTab,
@@ -31,6 +33,7 @@ import {
 import { clearThumbCache } from './components/Thumb';
 import { useAnalysis } from './useAnalysis';
 import { useSizes } from './useSizes';
+import { useThumbLinks } from './useThumbLinks';
 
 /** A video ready to play (an object URL), or why it can't be played here. */
 export type VideoLoad =
@@ -49,7 +52,7 @@ export interface VaultError {
 
 function mergeItems(prev: PhotoItem[], next: PhotoItem[]): PhotoItem[] {
   const byId = new Map(prev.map((i) => [i.id, i]));
-  for (const i of next) byId.set(i.id, i);
+  for (const i of next) byId.set(i.id, store.keepThumb(i, byId.get(i.id)));
   return [...byId.values()];
 }
 
@@ -175,7 +178,7 @@ export function useVault(account: PageAccount | null, onAccount: (account: PageA
   );
 
   /** How the last scan ended, e.g. 'caught-up' after "Check for new photos" found nothing new. */
-  const [lastEnd, setLastEnd] = useState<'end' | 'caught-up' | 'cancelled' | null>(null);
+  const [lastEnd, setLastEnd] = useState<ScanEnd | null>(null);
 
   /** Where the last full scan got to, for "Continue scan" (shared with the page script). */
   const [progress, setProgress] = useState<ScanProgress | null>(null);
@@ -224,6 +227,20 @@ export function useVault(account: PageAccount | null, onAccount: (account: PageA
     [tabId, connection],
   );
   const ai = useAnalysis(items, fetchThumbs);
+
+  // Photos found without a picture (or with a dead link): ask Google Photos for the link.
+  const fetchLinks = useMemo(
+    () =>
+      tabId === null || connection === 0
+        ? null
+        : (ids: string[], newest: number | null) => fetchLinksViaTab(tabId, ids, newest),
+    [tabId, connection],
+  );
+  const links = useThumbLinks(items, ai.failedUrls, fetchLinks, addItems);
+  const retryThumbs = useCallback(() => {
+    ai.retryFailed();
+    links.retry();
+  }, [ai.retryFailed, links.retry]);
 
   // Exact sizes from Google Photos (read-only), fetched quietly once connected.
   const fetchSizes = useMemo(
@@ -407,8 +424,9 @@ export function useVault(account: PageAccount | null, onAccount: (account: PageA
     setDecisions(new Map());
     ai.reset();
     sizes.reset();
+    links.retry();
     clearThumbCache();
-  }, [ai.reset]);
+  }, [ai.reset, links.retry]);
 
   const counts = useMemo(() => {
     let clutter = 0;
@@ -431,6 +449,9 @@ export function useVault(account: PageAccount | null, onAccount: (account: PageA
     lastScanEnd: lastEnd,
     startScan,
     ai: { status: ai.status, progress: ai.progress },
+    /** True while image links of photos without a picture are being looked up. */
+    findingThumbs: links.waiting > 0 && fetchLinks !== null,
+    retryThumbs,
     learnedFrom: feedback.decisions,
     sizes: sizes.sizes,
     sizesError: sizes.error,

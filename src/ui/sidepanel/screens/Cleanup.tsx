@@ -51,7 +51,7 @@ export function Cleanup({ vault, toast, onBack }: Props) {
 
   return (
     <main class="screen">
-      <header class="row">
+      <header class="row topbar">
         <button class="link" onClick={onBack}>
           {t('back')}
         </button>

@@ -103,6 +103,15 @@ export async function fetchSizesViaTab(
   return { sizes: res.sizes ?? {}, error: res.sizesError ?? null };
 }
 
+/** Image links for photos whose tile had no picture, looked up in the Google Photos tab. */
+export async function fetchLinksViaTab(
+  tabId: number,
+  mediaKeys: string[],
+  newest: number | null,
+): Promise<Record<string, string>> {
+  return (await sendToTab(tabId, { type: 'links/fetch', mediaKeys, newest })).links ?? {};
+}
+
 /** Asks the Google Photos tab to put these photos in a new private album. */
 export async function addToNewAlbumViaTab(
   tabId: number,
