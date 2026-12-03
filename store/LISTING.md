@@ -90,13 +90,13 @@ WHAT IT FINDS
 • Receipts and documents, whiteboards and notes
 • Memes and forwarded images
 • Accidental shots: pocket photos, floors and ceilings
-• Videos: clips of 3 seconds or less, screen recordings, and long videos (listed separately at Low, because they are often precious)
+• Videos: clips of 3 seconds or less, screen recordings, and long videos (never ticked for you, because they are often precious)
 
 HOW IT WORKS
 1. Open photos.google.com and click the Vault Tidy icon. A side panel opens next to your photos.
 2. Click "Find suggestions". Vault Tidy scrolls through whatever the page is showing: your whole library, a search or an album.
-3. Suggestions appear in groups, with the reason for each one ("looks like a screenshot of a chat conversation", "only 2 seconds long", "very similar to a photo taken the same day") and a High, Medium or Low confidence.
-4. Review a group. "Likely clutter" starts selected; untick anything you want to keep. Or go one by one with the keyboard: → clutter, ← keep.
+3. Suggestions appear in groups, with the reason for each one ("looks like a screenshot of a chat conversation", "only 2 seconds long", "very similar to a photo taken the same day"). The ones suggested to remove come first, then others you could also remove.
+4. Review a group. "Suggested to remove" starts ticked; untick anything you want to keep. Or go one by one with the keyboard: → clutter, ← keep.
 5. Your cleanup list shows how much space you could free. Copy the links, export a CSV, or let Vault Tidy put the photos into one new private album (beta), then delete them yourself in Google Photos in a few clicks.
 
 Later scans only read photos added since last time, and photos already analysed are never analysed again.
@@ -115,6 +115,7 @@ SAFE BY DESIGN
 
 ALSO
 • Exact sizes: shows how much each suggestion counts against your Google storage, where Google provides it
+• Careful with people: photos that clearly show a face are never ticked for you and come last (except near-duplicates)
 • Learns from you: photos nearly identical to ones you kept stop being suggested
 • Plays videos inside the panel, so you can check a clip before deciding
 • Results are kept apart for each Google account

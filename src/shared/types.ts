@@ -43,6 +43,8 @@ export interface CategoryScore {
   reasons: string[];
   /** Another photo this one relates to, e.g. the kept photo of a near-duplicate burst. */
   relatedId?: string;
+  /** Clearly shows someone's face: shown after the others, never ticked in advance. */
+  face?: true;
 }
 
 export interface Suggestion {
@@ -53,6 +55,8 @@ export interface Suggestion {
   reasons: string[];
   /** See CategoryScore.relatedId. */
   relatedId?: string;
+  /** See CategoryScore.face. */
+  face?: true;
   /** Other groups this photo is also suggested in (category ids). */
   alsoIn?: string[];
 }

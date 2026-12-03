@@ -24,6 +24,8 @@ export interface Label {
 export interface TextBank {
   labels: Label[];
   prompts: PromptVec[];
+  /** Unit vectors describing photos with and without people (see people.ts). */
+  people?: { yes: Float32Array[]; no: Float32Array[] };
 }
 
 export interface ZeroShotResult {
@@ -61,6 +63,7 @@ export function buildTextBank(
   categories: readonly CategoryDef[],
   background: readonly string[],
   embeddings: ReadonlyMap<string, Float32Array>,
+  people?: { yes: readonly string[]; no: readonly string[] },
 ): TextBank {
   const need = (text: string) => {
     const v = embeddings.get(text);
@@ -80,7 +83,9 @@ export function buildTextBank(
     })),
     ...background.map((text) => ({ categoryId: null, text, vec: normalize(need(text)) })),
   ];
-  return { labels, prompts };
+  if (!people) return { labels, prompts };
+  const unit = (texts: readonly string[]) => texts.map((text) => normalize(need(text)));
+  return { labels, prompts, people: { yes: unit(people.yes), no: unit(people.no) } };
 }
 
 /** CLIP's learned temperature is ~100. */

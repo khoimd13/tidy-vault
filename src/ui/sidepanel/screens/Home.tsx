@@ -11,9 +11,11 @@ import {
   setFlag,
 } from '../../lib/chromeApi';
 import { AiSparkle } from '../components/AiSparkle';
+import { Brand } from '../components/Brand';
 import { LanguagePicker } from '../components/LanguagePicker';
 import { ScanLoader } from '../components/ScanLoader';
 import { Thumb } from '../components/Thumb';
+import { Tip } from '../components/Tip';
 import type { Vault } from '../useVault';
 
 interface Props {
@@ -61,6 +63,7 @@ export function Home({ vault, onReview, onCleanup }: Props) {
 
   return (
     <main class="screen">
+      <Brand />
       <header class="row">
         <h2 tabIndex={-1}>{t('suggestions')}</h2>
         {vault.account?.email && (
@@ -100,6 +103,15 @@ export function Home({ vault, onReview, onCleanup }: Props) {
             ? `${t('notConnected')} (${vault.error.detail})`
             : vault.error.detail}
         </p>
+      )}
+
+      {/* One light hint at a time: first how to start, then where the chosen photos went. */}
+      {vault.counts.clutter > 0 ? (
+        <Tip key="cleanup" id="cleanup" text={t('tipCleanup', { button: t('cleanupList') })} />
+      ) : (
+        vault.groups.length > 0 && (
+          <Tip key="home" id="home" text={t('tipHome', { button: t('review') })} />
+        )
       )}
 
       {vault.groups.map((g, i) => (
@@ -246,6 +258,11 @@ function ScanCard({ vault, i18n }: { vault: Vault; i18n: I18n }) {
       <button class="primary" onClick={() => void vault.startScan('full')}>
         {t('findSuggestions')}
       </button>
+      <ol class="steps muted">
+        <li>{t('step1')}</li>
+        <li>{t('step2')}</li>
+        <li>{t('step3')}</li>
+      </ol>
     </section>
   );
 }
@@ -264,6 +281,8 @@ function GroupCard({ i18n, group, sizes, primary, onReview }: GroupCardProps) {
   const name = i18n.category(group.categoryId, categoryById(group.categoryId)?.name);
   const reason = group.topReason ? i18n.reason(group.topReason) : null;
   const space = measureSpace(group.suggestions, sizes);
+  // The same two piles as the review screen.
+  const could = group.counts.medium + group.counts.low;
   return (
     <section class="card">
       <div class="row">
@@ -287,18 +306,13 @@ function GroupCard({ i18n, group, sizes, primary, onReview }: GroupCardProps) {
       )}
       <div class="chips">
         {group.counts.high > 0 && (
-          <span class="chip high">
-            {t('high')} {n(group.counts.high)}
+          <span class="chip suggest">
+            {t('suggestRemove')} · {n(group.counts.high)}
           </span>
         )}
-        {group.counts.medium > 0 && (
-          <span class="chip medium">
-            {t('medium')} {n(group.counts.medium)}
-          </span>
-        )}
-        {group.counts.low > 0 && (
-          <span class="chip low">
-            {t('low')} {n(group.counts.low)}
+        {could > 0 && (
+          <span class="chip could">
+            {t('couldRemove')} · {n(could)}
           </span>
         )}
       </div>

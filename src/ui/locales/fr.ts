@@ -15,6 +15,7 @@ export const fr: Locale = {
     promiseSuggest: 'Fait seulement des suggestions',
     promiseDecide: 'Vous décidez',
     getStarted: 'Commencer',
+    forPhotos: 'pour Google Photos',
     notAffiliated: 'Non affilié à Google.',
     privacyPolicy: 'Règles de confidentialité',
     licenses: 'Licences',
@@ -55,9 +56,17 @@ export const fr: Locale = {
     mostly: 'Surtout {from} – {to}',
     mostlyOne: 'Surtout {m}',
     why: 'Pourquoi : {r}',
-    high: 'Élevée',
-    medium: 'Moyenne',
-    low: 'Faible',
+    suggestRemove: 'À supprimer',
+    couldRemove: 'Peuvent aussi être supprimées',
+    step1: 'Vault Tidy parcourt vos photos.',
+    step2: 'Vérifiez chaque groupe et désélectionnez ce que vous voulez garder.',
+    step3: 'Supprimez le reste vous-même dans Google Photos, en quelques clics.',
+    tipHome: 'Commencez par n’importe quel groupe : cliquez sur « {button} » pour voir ses photos.',
+    tipReview:
+      'Appuyez sur une photo pour la sélectionner ou la désélectionner, ou sur ⤢ pour l’agrandir. Cliquez ensuite sur « {button} ». Rien n’est supprimé.',
+    tipCleanup:
+      'Quand vous êtes prêt, ouvrez « {button} » pour supprimer ces photos dans Google Photos.',
+    gotIt: 'Compris',
     review: 'Examiner',
     allCaught:
       'Vous avez tout vu. De nouvelles suggestions apparaîtront après la prochaine analyse.',
@@ -88,19 +97,18 @@ export const fr: Locale = {
     clearSelection: 'Désélectionner',
     selectAll: 'Tout sélectionner',
     shortcuts: 'Y ajouter · K conserver · A tout · Échap retour',
-    likely: 'Probablement inutiles ({n})',
     likelyHintAll:
       'Déjà sélectionnées. Appuyez sur une photo que vous voulez conserver pour la désélectionner.',
     likelyHintSome:
       'Appuyez sur des photos pour les sélectionner, puis ajoutez-les à votre liste de tri ou conservez-les.',
-    notSure: 'Incertaines ({n})',
-    notSureHint: 'Appuyez sur celles qui sont inutiles, ou examinez-les une par une.',
+    notSureHint:
+      'Moins sûr, donc rien n’est sélectionné. Appuyez sur les photos inutiles, ou examinez-les une par une.',
     oneByOne: 'Examiner une par une',
     toastAdded: '{n} ajoutée(s) à votre liste de tri',
     toastKept: '{n} conservée(s) — ne seront plus suggérées',
     alsoIn: 'Aussi dans : {list}',
     burstHint:
-      'Chaque ligne est une rafale. La photo la plus nette est conservée ; les autres sont sélectionnées pour être retirées. Appuyez sur celles que vous voulez garder.',
+      'Chaque ligne est une rafale et la photo la plus nette est conservée. Les photos sélectionnées sont celles à supprimer ; appuyez pour changer.',
     kept: 'Conservée',
     keptTitle: 'Celle-ci est conservée',
     keptAlt: 'Photo conservée, {date}',
@@ -212,6 +220,7 @@ export const fr: Locale = {
     'a photo of nothing in particular': 'une photo de rien de particulier',
   },
   reasons: {
+    'Shows a face': 'Montre un visage',
     'Phone-screen shape': 'Format d’écran de téléphone',
     'Screen shape (could be a photo)': 'Format d’écran (peut-être une photo)',
     'Very blurry': 'Très floue',

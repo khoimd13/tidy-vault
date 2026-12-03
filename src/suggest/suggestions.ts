@@ -36,6 +36,7 @@ export function buildSuggestions(
         confidence,
         reasons: s.reasons,
         ...(s.relatedId ? { relatedId: s.relatedId } : {}),
+        ...(s.face ? { face: s.face } : {}),
         ...(alsoIn.length ? { alsoIn } : {}),
       });
     }
@@ -73,6 +74,9 @@ function percentile(sorted: readonly string[], p: number): string {
   return sorted[i] ?? '';
 }
 
+const facesLast = (a: Suggestion, b: Suggestion) =>
+  Number(a.face ?? false) - Number(b.face ?? false);
+
 export function groupSuggestions(suggestions: readonly Suggestion[]): SuggestionGroup[] {
   const byCategory = new Map<string, Suggestion[]>();
   for (const s of suggestions) {
@@ -94,9 +98,10 @@ export function groupSuggestions(suggestions: readonly Suggestion[]): Suggestion
       .map((s) => s.item.takenAt)
       .filter((d): d is string => d !== null)
       .sort();
-    // Oldest first inside a group, matching the review order in the UX plan.
-    const sorted = [...list].sort((a, b) =>
-      (a.item.takenAt ?? '9999').localeCompare(b.item.takenAt ?? '9999'),
+    // Photos with a clear face last (people tend to keep those), then oldest first.
+    const sorted = [...list].sort(
+      (a, b) =>
+        facesLast(a, b) || (a.item.takenAt ?? '9999').localeCompare(b.item.takenAt ?? '9999'),
     );
     groups.push({
       categoryId,
@@ -107,7 +112,7 @@ export function groupSuggestions(suggestions: readonly Suggestion[]): Suggestion
       topReason: mostCommon(
         (confident.length ? confident : list).flatMap((s) => s.reasons.slice(0, 1)),
       ),
-      samples: [...list].sort((a, b) => b.score - a.score).slice(0, 6),
+      samples: [...list].sort((a, b) => facesLast(a, b) || b.score - a.score).slice(0, 6),
       rank: total,
     });
   }

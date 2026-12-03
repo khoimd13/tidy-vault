@@ -112,6 +112,93 @@
         height: 52px;
         margin: -8px;
       }
+      .brand .for {
+        color: var(--muted);
+        font-size: 0.72em;
+        margin-left: -4px;
+      }
+      /* A plain browser window with a photo library and the panel docked beside it. */
+      .window {
+        position: absolute;
+        display: flex;
+        flex-direction: column;
+        border-radius: 16px;
+        overflow: hidden;
+        border: 1px solid #3a3550;
+        background: #ffffff;
+        box-shadow: 0 30px 80px rgb(0 0 0 / 55%);
+      }
+      .bar {
+        flex: none;
+        height: 44px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 0 16px;
+        background: #2a2734;
+      }
+      .bar i {
+        width: 11px;
+        height: 11px;
+        border-radius: 50%;
+        background: #5a5570;
+      }
+      .bar span {
+        margin-left: 12px;
+        flex: 1;
+        border-radius: 999px;
+        background: #1b1924;
+        color: #d8d4e8;
+        padding: 5px 16px;
+        font-size: 14px;
+      }
+      .bar img {
+        width: 30px;
+        height: 30px;
+      }
+      .split {
+        flex: 1;
+        display: flex;
+        min-height: 0;
+      }
+      .photos {
+        flex: 1;
+        padding: 14px 18px;
+        overflow: hidden;
+        color: #33313b;
+      }
+      .photos p {
+        margin: 4px 0 8px;
+        font-size: 14px;
+        font-weight: 500;
+      }
+      .photos div {
+        display: grid;
+        grid-template-columns: repeat(var(--cols), 1fr);
+        gap: 6px;
+        margin-bottom: 12px;
+      }
+      .photos img {
+        width: 100%;
+        aspect-ratio: 1;
+        object-fit: cover;
+        border-radius: 4px;
+      }
+      .panel img.no-brand {
+        margin-top: -33%;
+      }
+      .promo .for {
+        display: none;
+      }
+      .docked {
+        flex: none;
+        overflow: hidden;
+        background: var(--bg);
+      }
+      .docked img {
+        display: block;
+        width: 100%;
+      }
       h1 {
         font-family: 'Space Grotesk', sans-serif;
         font-weight: 700;
@@ -216,9 +303,25 @@
           (_, i) => `<img src="samples/${SAMPLES[i % SAMPLES.length]}.jpg">`,
         ).join('')}</div>`;
       const brand = (size = 26) =>
-        `<div class="brand" style="font-size:${size}px"><img src="../images/icon-128.png" style="width:${size * 2}px;height:${size * 2}px">Vault Tidy</div>`;
+        `<div class="brand" style="font-size:${size}px"><img src="../images/icon-128.png" style="width:${size * 2}px;height:${size * 2}px">Vault Tidy <span class="for">for Google Photos</span></div>`;
       const panel = (src, x, y, w, extra = '') =>
-        `<div class="panel" style="left:${x}px;top:${y}px;width:${w}px;${extra}"><img src="panels/${src}.png"></div>`;
+        `<div class="panel" style="left:${x}px;top:${y}px;width:${w}px;${extra}"><img class="${src.startsWith('welcome') ? 'no-brand' : ''}" src="panels/${src}.png"></div>`;
+      const photoDays = (cols, days) =>
+        days
+          .map(
+            ([label, from, rows]) =>
+              `<p>${label}</p><div>${Array.from({ length: cols * rows }, (_, i) => `<img src="samples/${SAMPLES[(from + i) % SAMPLES.length]}.jpg">`).join('')}</div>`,
+          )
+          .join('');
+      const browser = (src, x, y, w, h, panelW, cols) =>
+        `<div class="window" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px">
+          <div class="bar"><i></i><i></i><i></i><span>photos.google.com</span><img src="../images/icon-128.png"></div>
+          <div class="split"><div class="photos" style="--cols:${cols}">${photoDays(cols, [
+            ['Sat, 14 Jun', 0, 1],
+            ['Sun, 8 Jun', 6, 2],
+            ['Mon, 2 Jun', 18, 1],
+          ])}</div>
+          <div class="docked" style="width:${panelW}px"><img src="panels/${src}.png"></div></div></div>`;
       const NOTE = 'Not affiliated with Google. Sample images, no real photos.';
 
       function slide({ title, sub, body, panels }) {
@@ -238,16 +341,17 @@
       }
 
       const SLIDES = {
-        1: slide({
-          title: 'Find the clutter in your <em>Google&nbsp;Photos</em>',
-          sub: 'An on-device AI looks at every photo and groups what you might not need, with the reason for each one.',
-          body: `<div class="chips">
-            <span class="chip">Screenshots</span><span class="chip">Near-duplicates</span>
-            <span class="chip">Blurry &amp; dark</span><span class="chip">Receipts</span>
-            <span class="chip">Memes</span><span class="chip">Accidental shots</span>
-            <span class="chip">Short videos</span><span class="chip">Screen recordings</span></div>`,
-          panels: panel('home', 800, 39, 380),
-        }),
+        1: {
+          w: 1280,
+          h: 800,
+          html: `<div class="text" style="left:60px;top:34px;width:1160px;gap:12px">
+              ${brand(24)}
+              <h1 style="font-size:46px">Find the clutter in your <em>Google&nbsp;Photos</em></h1>
+              <p class="sub" style="font-size:20px">Screenshots, near-duplicates, blurry shots, receipts and more, right beside your library.</p>
+            </div>
+            ${browser('home', 60, 196, 1160, 566, 372, 6)}
+            <div class="foot" style="left:60px;bottom:10px">${NOTE}</div>`,
+        },
         2: slide({
           title: 'Near-duplicates: <em>the sharpest one stays</em>',
           sub: 'Bursts and repeated shots taken minutes apart are grouped. Vault Tidy keeps the best photo and suggests the rest.',
@@ -256,8 +360,8 @@
         }),
         3: slide({
           title: 'You decide. <em>Nothing is ever deleted.</em>',
-          sub: 'Likely clutter starts selected; untick anything you love. Unsure photos wait for you to tap them.',
-          body: `<ul class="ticks"><li>High, Medium and Low confidence</li><li>Undo for Keep, Add and Remove all</li><li>Keyboard shortcuts and one-by-one mode</li></ul>`,
+          sub: 'Photos suggested to remove start ticked; untick anything you love. The rest wait for you to tap them.',
+          body: `<ul class="ticks"><li>Plain labels, with a reason for every photo</li><li>Undo for Keep, Add and Remove all</li><li>Keyboard shortcuts and one-by-one mode</li></ul>`,
           panels: panel('review-shots', 800, 39, 380),
         }),
         4: slide({
@@ -283,9 +387,9 @@
           w: 440,
           h: 280,
           html: `${library(4, 16, 'left:150px;top:-70px;opacity:.22')}
-            <div class="text" style="left:32px;top:40px;width:330px;gap:16px">
+            <div class="text promo" style="left:32px;top:40px;width:350px;gap:16px">
               ${brand(30)}
-              <h1 style="font-size:31px;letter-spacing:-0.8px">Clean up your photos with <em>on-device AI</em></h1>
+              <h1 style="font-size:30px;letter-spacing:-0.8px">Clean up <em>Google&nbsp;Photos</em><br />with on-device AI</h1>
               <p class="sub" style="font-size:16px">Suggests. Never deletes.</p>
             </div>`,
         },
@@ -298,8 +402,7 @@
               <h1 style="font-size:52px">Free up storage <em>without losing a memory</em></h1>
               <p class="sub" style="font-size:22px">Screenshots, near-duplicates, blurry shots and receipts, found by AI on your own computer. You decide; nothing is deleted.</p>
             </div>
-            ${panel('home', 830, 46, 290, 'transform:rotate(-3deg)')}
-            ${panel('review-dupes', 1070, 70, 290, 'transform:rotate(3deg)')}`,
+            ${browser('home', 740, 44, 616, 560, 290, 3)}`,
         },
       };
 

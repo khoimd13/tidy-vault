@@ -1,6 +1,7 @@
 import type { CategoryScore } from '../shared/types';
 import { heuristicClassifier, type Classifier } from './classifier';
 import { duplicateScore, type DuplicateMatch } from './duplicates';
+import { FACE_MAX_SCORE, showsClearFace } from './people';
 import { isEmptyImage, poorQualityScore, qualityReason, type Quality } from './quality';
 import { ageScore, screenShapeScore } from './signals';
 import { videoScores } from './videos';
@@ -44,6 +45,17 @@ function capitalize(text: string): string {
   return text.charAt(0).toUpperCase() + text.slice(1);
 }
 
+/** Photos with a clear face are usually kept: never High, so never ticked in advance. */
+function holdBackFaces(scores: CategoryScore[], analysis: Analysis, bank: TextBank) {
+  if (scores.length === 0 || !showsClearFace(analysis.vec, analysis.quality, bank)) return scores;
+  return scores.map((s): CategoryScore => ({
+    ...s,
+    score: Math.min(s.score, FACE_MAX_SCORE),
+    reasons: [...s.reasons, 'Shows a face'],
+    face: true,
+  }));
+}
+
 /**
  * CLIP-based classifier.
  * - Confidence = total probability that the photo is clutter of any kind (versus the everyday
@@ -52,6 +64,7 @@ function capitalize(text: string): string {
  * - Measured quality keeps the "blurry" category honest: a photo the model calls blurry but that
  *   measures sharp is toned down; one the model calls a memory but that measures very poor is
  *   still offered, at Medium (never preselected).
+ * - Photos that clearly show a face are held back (see people.ts), except near-duplicates.
  * - Near-duplicates (all but the sharpest of a burst) are suggested from `duplicates`.
  * Photos without an analysis yet use `fallback`.
  */
@@ -65,16 +78,13 @@ export function createClipClassifier(
     score(item, now) {
       const analysis = analyses.get(item.id);
       if (item.kind === 'video') {
-        return videoScores(
-          item,
-          analysis
-            ? { results: cachedZeroShot(analysis.vec, bank), quality: analysis.quality }
-            : null,
-        );
+        if (!analysis) return videoScores(item, null);
+        const cover = { results: cachedZeroShot(analysis.vec, bank), quality: analysis.quality };
+        return holdBackFaces(videoScores(item, cover), analysis, bank);
       }
       if (!analysis) return fallback.score(item, now);
 
-      const out: CategoryScore[] = [];
+      let out: CategoryScore[] = [];
       const results = cachedZeroShot(analysis.vec, bank);
       const best = results[0];
       const clutter = results.reduce((sum, r) => sum + r.prob, 0);
@@ -116,6 +126,8 @@ export function createClipClassifier(
           reasons: dated([poorReason]),
         });
       }
+
+      out = holdBackFaces(out, analysis, bank);
 
       // Empty images belong with the empty ones, never in a burst (a blank "kept" photo is useless).
       const dup = empty ? undefined : duplicates.get(item.id);

@@ -5,6 +5,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import type { Analysis } from '../../ml/clipClassifier';
 import { CLIP_MODEL_ID } from '../../ml/clip/protocol';
+import { NO_PEOPLE_PROMPTS, PEOPLE_PROMPTS } from '../../ml/people';
 import { buildTextBank, type TextBank } from '../../ml/zeroShot';
 import { CATEGORIES, KEEP_PROMPTS } from '../../shared/categories';
 import type { PhotoItem } from '../../shared/types';
@@ -18,6 +19,7 @@ import { ClipClient } from '../lib/clipClient';
 const MODEL_KEY = `${CLIP_MODEL_ID}:q8:v2`;
 /** Text prompt vectors are stored under their own key (id = the prompt text). */
 const TEXT_KEY = `${CLIP_MODEL_ID}:q8:text`;
+const PEOPLE = { yes: PEOPLE_PROMPTS, no: NO_PEOPLE_PROMPTS };
 const BATCH = 8;
 /** Re-render at most this often while analysing; every batch re-scores the whole library. */
 const COMMIT_EVERY_MS = 700;
@@ -70,7 +72,14 @@ export function useAnalysis(items: PhotoItem[], fetchThumbs: ThumbFetcher | null
     client.current = c;
     void (async () => {
       try {
-        const texts = [...CATEGORIES.flatMap((cat) => cat.prompts), ...KEEP_PROMPTS];
+        const texts = [
+          ...new Set([
+            ...CATEGORIES.flatMap((cat) => cat.prompts),
+            ...KEEP_PROMPTS,
+            ...PEOPLE.yes,
+            ...PEOPLE.no,
+          ]),
+        ];
         const saved = await store.getEmbeddingsByModel([MODEL_KEY, TEXT_KEY]);
         const savedImages = new Map(
           [...(saved.get(MODEL_KEY) ?? new Map<string, store.StoredEmbedding>())].map(
@@ -87,7 +96,7 @@ export function useAnalysis(items: PhotoItem[], fetchThumbs: ThumbFetcher | null
         publish();
         // Saved text vectors let saved results show instantly, before the model has loaded.
         if (texts.every((t) => savedText.has(t))) {
-          setBank(buildTextBank(CATEGORIES, KEEP_PROMPTS, savedText));
+          setBank(buildTextBank(CATEGORIES, KEEP_PROMPTS, savedText, PEOPLE));
         }
 
         const device = await c.init();
@@ -102,7 +111,7 @@ export function useAnalysis(items: PhotoItem[], fetchThumbs: ThumbFetcher | null
           void store.putEmbeddings(fresh);
           for (const f of fresh) savedText.set(f.id, f.vec);
           if (!alive.current) return;
-          setBank(buildTextBank(CATEGORIES, KEEP_PROMPTS, savedText));
+          setBank(buildTextBank(CATEGORIES, KEEP_PROMPTS, savedText, PEOPLE));
         }
         if (alive.current) setStatus({ state: 'ready', device });
       } catch (err) {

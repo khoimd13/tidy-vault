@@ -16,6 +16,14 @@ const ctx = await browser.newContext({
   locale: LANG,
 });
 const page = await ctx.newPage();
+// The first-time hints would cover the content in the Store images.
+await page.addInitScript(() => {
+  document.addEventListener('DOMContentLoaded', () => {
+    const style = document.createElement('style');
+    style.textContent = '.tip { display: none !important; }';
+    document.head.append(style);
+  });
+});
 page.on('pageerror', (e) => console.error('pageerror', e.message));
 
 const shot = (name) => page.screenshot({ path: `${OUT}/${name}.png` });

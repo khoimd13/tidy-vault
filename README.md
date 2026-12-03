@@ -52,8 +52,8 @@ recognises screenshots by their shape.
    hurrying past known photos missed 7–12% of tiles in testing (a new photo could hide there).
    Jumping to a saved spot is safe: Google draws it fully within about 1.5 s.
 
-2. **Review** a group. "Likely clutter" starts selected; untick anything you want to keep.
-   "Not sure" photos are only added if you tap them. Shortcuts: Y add, K keep, A all, Esc back.
+2. **Review** a group. "Suggested to remove" starts selected; untick anything you want to keep.
+   "You could also remove" photos are only added if you tap them. Shortcuts: Y add, K keep, A all, Esc back.
 3. **Cleanup list** holds what you confirmed. Copy the links or export a CSV, then remove the
    photos yourself in Google Photos (the list has a short guide).
 
@@ -64,9 +64,13 @@ recognises screenshots by their shape.
 - **Zero-shot:** each category is described by several sentences ("a screenshot of an online
   shopping website", …), averaged. Everyday photo types ("a selfie", "a landscape photo", …)
   compete with them, so a photo is only flagged when it looks more like clutter than a memory.
-- **Confidence** is the total probability that a photo is clutter of any kind; the category is
+- **Confidence** (High, Medium, Low) is internal: the panel shows High as "Suggested to remove"
+  and the rest as "You could also remove". It is the total probability that a photo is clutter of any kind; the category is
   the best-matching one, and its closest sentence is shown as the reason. A phone-screen shape
   and age nudge confidence up.
+- **People:** photos that clearly show a face (same image vectors, compared with descriptions of
+  people; `src/ml/people.ts`) are never ticked in advance and come last in their group. Blurry or
+  dark photos where no face can be made out, and near-duplicates, are not held back.
 - **Image quality:** sharpness (variance of the Laplacian), brightness and contrast are measured
   on each 224 px thumbnail. Clearly blurry, dark or empty images go to their own group; a
   photo the AI sees as a memory but that measures very poor is only offered as "not sure".

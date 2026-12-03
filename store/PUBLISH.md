@@ -171,5 +171,4 @@ The images are rendered from `store/src/compose.html` with real screenshots of t
    `node store/src/capture-welcome.mjs store/src/panels`. The first one waits for the real AI to
    analyse 54 images (a few minutes).
 4. Render: `node store/src/render.mjs`.
-5. The icon is `store/src/icon.svg`; the PNGs in `public/icons/` and `store/images/icon-128.png`
-   were rendered from it with `sharp`.
+5. The icon is `store/src/icon.svg`; `node store/src/render-icons.mjs` writes its PNGs.

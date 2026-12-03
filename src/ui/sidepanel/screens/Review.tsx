@@ -8,6 +8,7 @@ import { useI18n, type I18n } from '../../i18n';
 import { LargePhoto } from '../components/LargePhoto';
 import type { ToastApi } from '../components/Toast';
 import { Thumb } from '../components/Thumb';
+import { Tip } from '../components/Tip';
 import type { Vault } from '../useVault';
 
 interface Props {
@@ -123,6 +124,8 @@ export function Review({ vault, toast, categoryId, group, onBack }: Props) {
             </span>
           </div>
 
+          <Tip id="review" text={t('tipReview', { button: t('add') })} />
+
           {categoryId === 'duplicates' && (
             <Bursts
               i18n={i18n}
@@ -137,7 +140,7 @@ export function Review({ vault, toast, categoryId, group, onBack }: Props) {
           {categoryId !== 'duplicates' && likely.length > 0 && (
             <Section
               i18n={i18n}
-              title={t('likely', { n: n(likely.length) })}
+              title={`${t('suggestRemove')} (${n(likely.length)})`}
               hint={
                 likely.every((s) => selected.has(s.item.id))
                   ? t('likelyHintAll')
@@ -153,7 +156,7 @@ export function Review({ vault, toast, categoryId, group, onBack }: Props) {
           {categoryId !== 'duplicates' && unsure.length > 0 && (
             <Section
               i18n={i18n}
-              title={t('notSure', { n: n(unsure.length) })}
+              title={`${t('couldRemove')} (${n(unsure.length)})`}
               hint={t('notSureHint')}
               action={
                 <button class="soft" onClick={() => setMode({ name: 'swipe' })}>
@@ -184,6 +187,15 @@ export function Review({ vault, toast, categoryId, group, onBack }: Props) {
         />
       )}
     </main>
+  );
+}
+
+/** Which pile a photo is in, in plain words (the person never sees confidence levels). */
+function PileChip({ i18n, s }: { i18n: I18n; s: Suggestion }) {
+  return s.confidence === 'high' ? (
+    <span class="chip suggest">{i18n.t('suggestRemove')}</span>
+  ) : (
+    <span class="chip could">{i18n.t('couldRemove')}</span>
   );
 }
 
@@ -264,7 +276,6 @@ function SuggestionTile({ i18n, s, name, on, onToggle, onOpen }: TileProps) {
               ▶ {typeof s.item.durationSec === 'number' ? formatDuration(s.item.durationSec) : ''}
             </span>
           )}
-          <span class={`chip ${s.confidence}`}>{t(s.confidence)}</span>
           {on && (
             <span class="check" aria-hidden="true">
               ✓
@@ -424,7 +435,7 @@ function Detail({
       <div class="detail-info stack">
         <div class="row">
           <strong>{date}</strong>
-          <span class={`chip ${s.confidence}`}>{t(s.confidence)}</span>
+          <PileChip i18n={i18n} s={s} />
         </div>
         <ul class="reasons">
           {s.reasons.map((r) => (
@@ -561,7 +572,7 @@ function Swipe({ vault, i18n, title, items, onClose }: SwipeProps) {
           <div class="stack">
             <div class="row">
               <strong>{s.item.takenAt ?? t('unknownDate')}</strong>
-              <span class={`chip ${s.confidence}`}>{t(s.confidence)}</span>
+              <PileChip i18n={i18n} s={s} />
             </div>
             <ul class="reasons">
               {s.reasons.map((r) => (
