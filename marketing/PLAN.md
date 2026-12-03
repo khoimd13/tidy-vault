@@ -16,12 +16,12 @@ Always say these honestly:
 
 ## Before you start
 
-1. Wait until Vault Tidy is live on the Chrome Web Store.
-2. In every draft, replace `STORE_URL` with the Store link.
+1. Done: Vault Tidy is live on the Chrome Web Store.
+2. Done: every draft has the Store link, <https://chromewebstore.google.com/detail/begoepplmicofegimnlhpbdebhdkmcmf>.
 3. Record the short demo video (see `demo-video-script.md`). Use a test Google account, not
    your real photos, and blur your email.
 4. Install it from the Store yourself once and try a full scan.
-5. Ask Claude to put the landing page online and add the Store badge to the project page.
+5. Ask Claude to put the landing page online. (The Store badge is already on the project page.)
 
 ## The 3 weeks
 

@@ -29,6 +29,6 @@ I made a free extension that finds clutter in Google Photos with AI that runs on
 > Honest limits: beta, about 230 MB because the AI is built in, and it depends on the Google
 > Photos website, so it can break when Google changes it. Not affiliated with Google.
 >
-> Store: STORE_URL
+> Store: https://chromewebstore.google.com/detail/begoepplmicofegimnlhpbdebhdkmcmf
 >
 > Feedback on the side panel design is very welcome.

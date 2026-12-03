@@ -41,7 +41,7 @@ tải ảnh lên đâu cả.
 
 Giao diện có tiếng Việt (và 11 ngôn ngữ khác). Hoàn toàn miễn phí.
 
-👉 Cài từ Chrome Web Store: STORE_URL
+👉 Cài từ Chrome Web Store: https://chromewebstore.google.com/detail/begoepplmicofegimnlhpbdebhdkmcmf
 
 Nếu Vault Tidy gợi ý nhầm ảnh nào, comment cho mình biết nhé, đó là góp ý mình cần nhất 🙏
 

@@ -38,6 +38,6 @@ Made a free tool that suggests screenshots, bursts and blurry shots to clear out
 > Google changes the site something may break for a while. Not made by or affiliated with
 > Google.
 >
-> Link: STORE_URL
+> Link: https://chromewebstore.google.com/detail/begoepplmicofegimnlhpbdebhdkmcmf
 >
 > If it flags something it shouldn't, I'd love to know what kind of photo it was.

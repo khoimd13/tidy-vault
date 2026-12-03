@@ -37,6 +37,6 @@ Honest bits: it's beta, Chrome on a computer only, ~230 MB (the AI is built in),
 Not affiliated with Google.
 
 **6/**
-Free in the Chrome Web Store: STORE_URL
+Free in the Chrome Web Store: https://chromewebstore.google.com/detail/begoepplmicofegimnlhpbdebhdkmcmf
 
 12 languages, incl. Tiếng Việt. Tell me what it gets wrong 🙏

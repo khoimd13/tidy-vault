@@ -25,7 +25,7 @@ Chrome Extensions · Privacy · Photography · Artificial Intelligence
 ## Links
 
 - Website: `https://khoimd13.github.io/tidy-vault/`
-- Chrome Web Store: `STORE_URL`
+- Chrome Web Store: `https://chromewebstore.google.com/detail/begoepplmicofegimnlhpbdebhdkmcmf`
 
 ## Description (≈260 characters)
 

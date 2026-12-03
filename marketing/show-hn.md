@@ -9,7 +9,7 @@ Show HN: Vault Tidy – AI on your own computer that suggests clutter in Google 
 
 ## Link
 
-STORE_URL
+https://chromewebstore.google.com/detail/begoepplmicofegimnlhpbdebhdkmcmf
 
 ## Text
 
@@ -38,6 +38,7 @@ STORE_URL
 ## If people ask
 
 - **Does it delete photos?** No. It only suggests. You delete photos yourself in Google Photos.
-- **How accurate is it?** In my tests, all real screenshots were rated High and no real photo
-  was. Other groups are less certain, so "Not sure" photos are never selected for you.
+- **How accurate is it?** In my tests, all real screenshots were suggested to remove and no real
+  photo was. Other groups are less certain, so "You could also remove" photos are never selected for
+  you.
 - **Why so big?** The AI is built in, so nothing has to be downloaded or sent while you use it.

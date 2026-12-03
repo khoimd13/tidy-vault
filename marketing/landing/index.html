@@ -45,10 +45,10 @@
         "applicationCategory": "UtilitiesApplication",
         "applicationSubCategory": "Browser extension",
         "operatingSystem": "Windows, macOS, Linux, ChromeOS (Google Chrome)",
-        "softwareVersion": "0.13.0",
+        "softwareVersion": "0.13.1",
         "url": "https://khoimd13.github.io/tidy-vault/",
-        "downloadUrl": "STORE_URL",
-        "installUrl": "STORE_URL",
+        "downloadUrl": "https://chromewebstore.google.com/detail/begoepplmicofegimnlhpbdebhdkmcmf",
+        "installUrl": "https://chromewebstore.google.com/detail/begoepplmicofegimnlhpbdebhdkmcmf",
         "isAccessibleForFree": true,
         "inLanguage": ["en", "vi", "th", "id", "zh-CN", "ja", "ko", "ru", "de", "fr", "es", "pt"],
         "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
@@ -227,12 +227,14 @@
         color: var(--muted);
       }
       .pill {
+        display: inline-block;
+        white-space: nowrap;
         font-size: 11px;
         padding: 2px 8px;
         border-radius: 999px;
         background: #3a3256;
         color: var(--accent);
-        margin-left: 8px;
+        margin: 2px 0 0 4px;
       }
       .thumbs {
         display: flex;
@@ -509,7 +511,11 @@
               never deletes anything.
             </p>
             <div class="ctas">
-              <a class="btn btn-primary" href="STORE_URL">Add to Chrome, it's free</a>
+              <a
+                class="btn btn-primary"
+                href="https://chromewebstore.google.com/detail/begoepplmicofegimnlhpbdebhdkmcmf"
+                >Add to Chrome, it's free</a
+              >
               <a class="btn btn-ghost" href="#how">See how it works</a>
             </div>
             <p class="fine">No account · Nothing uploaded · 12 languages</p>
@@ -525,28 +531,28 @@
             <div class="free">You could free <b>≈ 3.1 GB</b></div>
             <div class="group">
               <div>
-                Screenshots <span class="pill">High</span>
+                Screenshots <span class="pill">Suggested to remove</span>
                 <div class="thumbs"><i></i><i></i><i></i><i></i></div>
               </div>
               <span class="n">86</span>
             </div>
             <div class="group">
               <div>
-                Near-duplicates <span class="pill">High</span>
+                Near-duplicates <span class="pill">Suggested to remove</span>
                 <div class="thumbs"><i></i><i></i><i></i><i></i></div>
               </div>
               <span class="n">52</span>
             </div>
             <div class="group">
               <div>
-                Blurry, dark or empty photos <span class="pill">Medium</span>
+                Blurry, dark or empty photos <span class="pill">You could also remove</span>
                 <div class="thumbs"><i></i><i></i><i></i></div>
               </div>
               <span class="n">31</span>
             </div>
             <div class="group">
               <div>
-                Short or accidental videos <span class="pill">Medium</span>
+                Short or accidental videos <span class="pill">You could also remove</span>
                 <div class="thumbs"><i></i><i></i></div>
               </div>
               <span class="n">17</span>
@@ -628,7 +634,7 @@
             <li>
               <h3>Review</h3>
               <p>
-                "Likely clutter" starts selected; untick what you want to keep. Bursts keep their
+                "Suggested to remove" starts ticked; untick what you want to keep. Bursts keep their
                 sharpest shot. Videos play right in the panel.
               </p>
             </li>
@@ -721,9 +727,10 @@
           <details>
             <summary>How accurate is the AI?</summary>
             <p>
-              It's good at screenshots (in testing, all real screenshots were rated High and no real
-              photo was). Other categories are less certain, which is why "Not sure" photos are
-              never preselected and you always review first. It also learns from what you keep.
+              It's good at screenshots (in testing, all real screenshots were suggested to remove
+              and no real photo was). Other categories are less certain, which is why "You could
+              also remove" photos are never preselected and you always review first. It also learns
+              from what you keep.
             </p>
           </details>
           <details>
@@ -753,8 +760,9 @@
             <summary>Something went wrong. Where do I report it?</summary>
             <p>
               Use the Support tab on the
-              <a href="STORE_URL">Chrome Web Store page</a>. Telling us what kind of photo was
-              misjudged helps the most.
+              <a href="https://chromewebstore.google.com/detail/begoepplmicofegimnlhpbdebhdkmcmf"
+                >Chrome Web Store page</a
+              >. Telling us what kind of photo was misjudged helps the most.
             </p>
           </details>
         </section>
@@ -765,7 +773,11 @@
             Free, private, and it never deletes a thing.
           </p>
           <div class="ctas">
-            <a class="btn btn-primary" href="STORE_URL">Add to Chrome, it's free</a>
+            <a
+              class="btn btn-primary"
+              href="https://chromewebstore.google.com/detail/begoepplmicofegimnlhpbdebhdkmcmf"
+              >Add to Chrome, it's free</a
+            >
           </div>
         </section>
       </main>

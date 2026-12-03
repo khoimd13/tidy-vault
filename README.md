@@ -1,5 +1,7 @@
 # Vault Tidy
 
+[![Chrome Web Store](https://img.shields.io/chrome-web-store/v/begoepplmicofegimnlhpbdebhdkmcmf?label=Chrome%20Web%20Store)](https://chromewebstore.google.com/detail/begoepplmicofegimnlhpbdebhdkmcmf)
+
 A Chrome extension that **suggests** clutter in your Google Photos library: screenshots,
 shopping pages and product ads, memes, receipts and documents, whiteboards and notes, blurry,
 dark or empty photos, accidental shots, near-duplicate bursts, and videos (short or accidental
@@ -21,7 +23,11 @@ Google. Google Photos is a trademark of Google LLC.
 > list work end to end. Learning from your choices and face protection are next (see
 > [docs/UX_AND_AI_PLAN.md](docs/UX_AND_AI_PLAN.md)).
 
-## Install (developer mode)
+## Install
+
+Get it from the [Chrome Web Store](https://chromewebstore.google.com/detail/begoepplmicofegimnlhpbdebhdkmcmf), or build it yourself:
+
+### Developer mode
 
 ```powershell
 npm install

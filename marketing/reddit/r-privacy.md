@@ -26,6 +26,6 @@ Photo-cleanup apps usually upload your library. I built one where the AI stays o
 > has. It just avoids adding another company while you clean up.
 >
 > Privacy policy: https://github.com/khoimd13/tidy-vault/blob/main/PRIVACY.md
-> Store: STORE_URL
+> Store: https://chromewebstore.google.com/detail/begoepplmicofegimnlhpbdebhdkmcmf
 >
 > Questions and criticism welcome.
