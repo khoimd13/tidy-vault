@@ -18,7 +18,7 @@ interface VaultSchema extends DBSchema {
   embeddings: { key: string; value: StoredEmbedding };
   /** Small thumbnails (fetched through the Google Photos tab), so screens can show them. */
   thumbs: { key: string; value: { id: string; blob: Blob } };
-  /** Exact sizes from Google Photos (bytes), so the space estimate can use real numbers. */
+  /** Exact sizes (bytes) and dates from Google Photos. */
   sizes: { key: string; value: StoredSize };
 }
 
@@ -26,6 +26,8 @@ export interface StoredSize {
   id: string;
   size: number | null;
   spaceTaken: number | null;
+  /** When it was taken (see PhotoItem.takenTs); missing when saved by 0.14.1 or older. */
+  takenTs?: number | null;
 }
 
 /** The database used before results were kept per Google account. */

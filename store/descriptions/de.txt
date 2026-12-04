@@ -1,0 +1,22 @@
+Google Fotos Speicher voll? Vault Tidy findet Bilder, die du nicht brauchst. So kannst du Google-Speicher freigeben, ohne Erinnerungen zu verlieren. Vault Tidy löscht nie etwas: Du entscheidest.
+
+DAS KANNST DU AUFRÄUMEN
+• Screenshots, auch von Shops und Chats
+• Duplikate und ähnliche Fotos: Das schärfste Bild bleibt
+• Unscharfe, dunkle und versehentliche Aufnahmen
+• Memes, Belege und Dokumente
+• Lange Videos, sehr kurze Clips und Bildschirmaufnahmen
+
+SO FUNKTIONIERT ES
+1. Öffne Google Fotos am Computer und klicke auf das Vault-Tidy-Symbol.
+2. Klicke auf „Vorschläge finden“. Die KI sortiert überflüssige Bilder in Gruppen.
+3. Entferne das Häkchen bei allem, was du behalten willst.
+4. Lege den Rest in ein privates Album (Beta), wähle alles aus und lösche es selbst. Du musst nicht jedes Bild einzeln heraussuchen.
+
+PRIVAT UND KOSTENLOS
+Die KI läuft auf deinem Computer. Deine Fotos werden nie hochgeladen. Kein Konto, keine Werbung, keine Bezahlversion.
+
+GUT ZU WISSEN
+Läuft in Chrome am Computer, nicht auf dem Handy. Der Download ist groß, weil die KI eingebaut ist.
+
+Vault Tidy ist ein unabhängiges Werkzeug zum Aufräumen von Fotos und wird von Google weder angeboten noch unterstützt.

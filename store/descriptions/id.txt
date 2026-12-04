@@ -1,0 +1,22 @@
+Google Foto penuh? Vault Tidy menemukan foto yang tidak Anda perlukan, sehingga Anda bisa mengosongkan penyimpanan Google tanpa kehilangan kenangan. Vault Tidy tidak pernah menghapus apa pun: Anda yang memutuskan.
+
+YANG BISA DIBERSIHKAN
+• Screenshot, termasuk halaman belanja dan chat
+• Foto duplikat dan foto mirip: yang paling tajam disimpan
+• Foto buram, gelap, atau tidak sengaja terambil
+• Meme, struk, dan dokumen
+• Video panjang, klip sangat pendek, dan rekaman layar
+
+CARA KERJA
+1. Buka Google Foto di komputer, lalu klik ikon Vault Tidy.
+2. Klik "Cari saran". AI mengelompokkan foto yang tidak perlu.
+3. Hapus centang pada foto yang ingin Anda simpan.
+4. Masukkan sisanya ke satu album pribadi (beta), pilih semua, lalu hapus sendiri. Tidak perlu memilih foto satu per satu.
+
+PRIVAT DAN GRATIS
+AI berjalan di komputer Anda sendiri. Foto Anda tidak pernah diunggah. Tanpa akun, tanpa iklan, tanpa versi berbayar.
+
+PERLU DIKETAHUI
+Berjalan di Chrome komputer, bukan di ponsel. Ukuran unduhan besar karena AI sudah ada di dalamnya.
+
+Vault Tidy adalah alat pembersih foto independen, tidak dibuat atau didukung oleh Google.

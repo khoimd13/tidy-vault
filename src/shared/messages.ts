@@ -52,7 +52,7 @@ export type PanelToContent =
   | { type: 'video/range'; url: string; start: number; end: number }
   /** Create a new private album with these photos (the only write; never deletes anything). */
   | { type: 'album/add'; name: string; mediaKeys: string[] }
-  /** Look up exact file sizes (read-only). */
+  /** Look up exact file sizes and dates (read-only). */
   | { type: 'sizes/fetch'; mediaKeys: string[] }
   /** Look up image links for photos whose tile had no picture (read-only). */
   | { type: 'links/fetch'; mediaKeys: string[]; newest: number | null };
@@ -74,8 +74,11 @@ export interface PanelResponse {
   stream?: { url: string; total: number; type: string } | null;
   /** Only on `video/range`: the bytes, base64-encoded, or null when Google refused. */
   chunk?: string | null;
-  /** Only on `sizes/fetch`: size and storage taken per media key. */
-  sizes?: Record<string, { size: number | null; spaceTaken: number | null }>;
+  /** Only on `sizes/fetch`: size, storage taken and time taken (see PhotoItem) per media key. */
+  sizes?: Record<
+    string,
+    { size: number | null; spaceTaken: number | null; takenTs: number | null }
+  >;
   /** Only on `sizes/fetch`: why no exact sizes came back, when that happens. */
   sizesError?: string;
   /** Only on `links/fetch`: image link per media key, for those found. */

@@ -1,0 +1,22 @@
+Google Photos storage full? Vault Tidy finds the photos you don't need, so you can free up Google storage without losing a memory. It never deletes anything: you decide what goes.
+
+CLEAN UP
+• Duplicate and similar photos: finds near-identical shots and keeps the sharpest one
+• Screenshots, including shopping pages and chats
+• Blurry, dark and accidental photos
+• Memes, receipts and documents
+• Long videos, very short clips and screen recordings
+
+HOW IT WORKS
+1. Open Google Photos on your computer and click the Vault Tidy icon.
+2. Click "Find suggestions". The AI sorts your clutter into groups.
+3. Untick anything you want to keep.
+4. Put the rest in one private album (beta), then select all and delete them yourself. No more picking photos one by one.
+
+PRIVATE AND FREE
+The AI runs on your own computer. Your photos are never uploaded. No account, no ads, no paid version.
+
+GOOD TO KNOW
+Works in Chrome on a computer, not on phones. The download is large because the AI is built in.
+
+Vault Tidy is an independent photo cleaner for Google Photos, not made or endorsed by Google.

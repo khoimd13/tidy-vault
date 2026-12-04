@@ -170,15 +170,18 @@ export async function addPhotosToNewAlbum(
 }
 
 // ---------------------------------------------------------------------------------------------
-// Exact file sizes (READ-ONLY): the batch media-info call `EWgK9e` the web app uses for its Info
-// panel. For each media key it returns the file size and how much the item really counts against
-// the person's Google storage (items saved in the old free "high quality" mode count as 0).
+// Exact file sizes and dates (READ-ONLY): the batch media-info call `EWgK9e` the web app uses for
+// its Info panel. For each media key it returns the file size, how much the item really counts
+// against the person's Google storage (items saved in the old free "high quality" mode count as 0)
+// and when it was taken, which works whatever language the page is in.
 
 export interface SizeInfo {
   /** File size in bytes, or null if Google didn't say. */
   size: number | null;
   /** Bytes it counts against Google storage (what deleting it would free), or null. */
   spaceTaken: number | null;
+  /** When it was taken (ms, wall-clock time read as UTC, like the page's labels), or null. */
+  takenTs: number | null;
 }
 
 export const SIZE_BATCH = 100;
@@ -189,6 +192,14 @@ function sizeRequest(keys: readonly string[]): unknown {
   fields[24] = [];
   fields[35] = [];
   return [[[keys.map((k) => [k])], [fields]]];
+}
+
+/** UTC time plus the photo's own time zone offset (both ms); null when it makes no sense. */
+function wallClock(utc: unknown, offset: unknown): number | null {
+  if (typeof utc !== 'number' || !Number.isFinite(utc)) return null;
+  const ts = utc + (typeof offset === 'number' ? offset : 0);
+  const year = new Date(ts).getUTCFullYear();
+  return year >= 1800 && year <= 2200 ? ts : null;
 }
 
 /** Reads `{ mediaKey → SizeInfo }` from a batch media-info reply payload. */
@@ -206,12 +217,13 @@ export function parseSizes(payload: unknown): Map<string, SizeInfo> {
     out.set(key, {
       size: typeof size === 'number' ? size : null,
       spaceTaken: typeof taken === 'number' ? taken : null,
+      takenTs: wallClock(info[6], info[7]),
     });
   }
   return out;
 }
 
-/** Looks up exact sizes for these photos, in batches. Read-only: changes nothing. */
+/** Looks up exact sizes and dates for these photos, in batches. Read-only: changes nothing. */
 export async function fetchSizes(
   mediaKeys: readonly string[],
   deps: Omit<AlbumDeps, 'onProgress'>,

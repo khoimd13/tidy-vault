@@ -1,0 +1,22 @@
+Stockage Google Photos plein ? Vault Tidy repère les photos inutiles pour vous aider à libérer de l'espace Google sans perdre de souvenirs. L'extension ne supprime jamais rien : c'est vous qui décidez.
+
+CE QUE VOUS POUVEZ NETTOYER
+• Captures d'écran, y compris boutiques en ligne et discussions
+• Doublons et photos similaires : la plus nette est conservée
+• Photos floues, sombres ou prises par erreur
+• Mèmes, tickets et documents
+• Vidéos longues, clips très courts et enregistrements d'écran
+
+COMMENT ÇA MARCHE
+1. Ouvrez Google Photos sur votre ordinateur et cliquez sur l'icône Vault Tidy.
+2. Cliquez sur « Trouver des suggestions ». L'IA classe les photos inutiles par groupes.
+3. Décochez ce que vous voulez garder.
+4. Placez le reste dans un album privé (bêta), sélectionnez tout et supprimez vous-même. Plus besoin de choisir les photos une par une.
+
+PRIVÉ ET GRATUIT
+L'IA fonctionne sur votre ordinateur. Vos photos ne sont jamais envoyées ailleurs. Sans compte, sans publicité, sans version payante.
+
+BON À SAVOIR
+Fonctionne dans Chrome sur ordinateur, pas sur téléphone. Le téléchargement est volumineux car l'IA est intégrée.
+
+Vault Tidy est un outil indépendant pour nettoyer vos photos. Il n'est ni créé ni approuvé par Google.

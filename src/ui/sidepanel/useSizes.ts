@@ -1,14 +1,15 @@
 /**
- * Exact sizes: loads saved sizes, then asks the Google Photos tab (read-only) for photos that
- * don't have one yet. Photos Google returns nothing for are not asked again this session.
+ * Exact sizes and dates: loads saved ones, then asks the Google Photos tab (read-only) for photos
+ * that don't have them yet. Photos Google returns nothing for are not asked again this session.
  */
 import { useEffect, useRef, useState } from 'preact/hooks';
 import type { PhotoItem } from '../../shared/types';
 import * as store from '../../store/db';
+import { needsDate } from '../../suggest/dates';
 
 /** Asks for a batch of sizes; throws when the tab can't answer right now. */
 export type SizeFetcher = (ids: string[]) => Promise<{
-  sizes: Record<string, { size: number | null; spaceTaken: number | null }>;
+  sizes: Record<string, { size: number | null; spaceTaken: number | null; takenTs: number | null }>;
   error: string | null;
 }>;
 
@@ -39,9 +40,12 @@ export function useSizes(items: PhotoItem[], fetchSizes: SizeFetcher | null) {
       try {
         for (;;) {
           const todo = itemsRef.current
-            .map((i) => i.id)
-            .filter((id) => !sizesRef.current.has(id) && !asked.current.has(id))
-            .slice(0, CHUNK);
+            .filter((i) => {
+              const known = sizesRef.current.get(i.id);
+              return (!known || needsDate(i, known)) && !asked.current.has(i.id);
+            })
+            .slice(0, CHUNK)
+            .map((i) => i.id);
           if (todo.length === 0) break;
           for (const id of todo) asked.current.add(id);
           let reply;

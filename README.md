@@ -182,8 +182,9 @@ Two rules are enforced by ESLint so the structure stays easy to maintain:
 The panel speaks English, Tiếng Việt, ไทย, Bahasa Indonesia, 简体中文, 日本語, 한국어, Русский,
 Deutsch, Français, Español and Português (picker at the bottom of the panel; it starts in the
 browser's language). Each language is one file in `src/ui/locales/`; tests check that every
-string, category, AI description and placeholder is there. Reading dates from the Google Photos
-page still works only when Google Photos itself is in English or Vietnamese.
+string, category, AI description and placeholder is there. Dates on the Google Photos page are read
+from its English and Vietnamese labels; in other languages they come from Google Photos' own record
+(the same read-only lookup as the file sizes), so near-duplicates are found in every language.
 
 ## Privacy and permissions
 
@@ -212,8 +213,8 @@ at the top); the other account's results are kept. Results saved before v0.12 go
 
 ## Known limits
 
-- Page reading was checked on the live site (Vietnamese UI, Nov 2026). Dates are read from
-  English and Vietnamese labels; other languages show no dates yet.
+- Page reading was checked on the live site (Vietnamese UI, Nov 2026). In languages other than
+  English and Vietnamese, dates appear a moment after the scan, once Google has been asked for them.
 - The extension is about 230 MB because the model is bundled.
 - The "to remove" album (beta) uses Google Photos' internal web calls (`OXvT9d` create album,
   `E1Cajb` add, `snAcKc` read back; documented by Google Photos Toolkit). It can break when

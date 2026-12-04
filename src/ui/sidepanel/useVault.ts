@@ -17,6 +17,7 @@ import type { Decision, DecisionKind, PhotoItem, ScanState, Suggestion } from '.
 import * as store from '../../store/db';
 import type { ScanEnd } from '../../scan/scanner';
 import { buildCleanupList } from '../../suggest/cleanupList';
+import { withKnownDates } from '../../suggest/dates';
 import { buildSuggestions, groupSuggestions } from '../../suggest/suggestions';
 import {
   addToNewAlbumViaTab,
@@ -69,9 +70,10 @@ export function useVault(account: PageAccount | null, onAccount: (account: PageA
   /** Bumped when the Photos tab finishes loading, so we reconnect to its fresh content script. */
   const [tabLoads, setTabLoads] = useState(0);
   const [scan, setScan] = useState<ScanStatus>({ state: 'idle', seen: 0 });
-  const [items, setItems] = useState<PhotoItem[]>([]);
-  const itemsRef = useRef(items);
-  itemsRef.current = items;
+  /** Photos as read from the page; `items` below adds dates the page didn't give. */
+  const [scanned, setItems] = useState<PhotoItem[]>([]);
+  const itemsRef = useRef(scanned);
+  itemsRef.current = scanned;
   const [decisions, setDecisions] = useState<Map<string, Decision>>(new Map());
   const [error, setError] = useState<VaultError | null>(null);
   /** Bumped on every successful ping, so work that stopped while disconnected starts again. */
@@ -226,6 +228,15 @@ export function useVault(account: PageAccount | null, onAccount: (account: PageA
         : (urls: string[]) => fetchThumbsViaTab(tabId, urls),
     [tabId, connection],
   );
+  // Exact sizes and dates from Google Photos (read-only), fetched quietly once connected.
+  const fetchSizes = useMemo(
+    () =>
+      tabId === null || connection === 0 ? null : (ids: string[]) => fetchSizesViaTab(tabId, ids),
+    [tabId, connection],
+  );
+  const sizes = useSizes(scanned, fetchSizes);
+  const items = useMemo(() => withKnownDates(scanned, sizes.sizes), [scanned, sizes.sizes]);
+
   const ai = useAnalysis(items, fetchThumbs);
 
   // Photos found without a picture (or with a dead link): ask Google Photos for the link.
@@ -241,14 +252,6 @@ export function useVault(account: PageAccount | null, onAccount: (account: PageA
     ai.retryFailed();
     links.retry();
   }, [ai.retryFailed, links.retry]);
-
-  // Exact sizes from Google Photos (read-only), fetched quietly once connected.
-  const fetchSizes = useMemo(
-    () =>
-      tabId === null || connection === 0 ? null : (ids: string[]) => fetchSizesViaTab(tabId, ids),
-    [tabId, connection],
-  );
-  const sizes = useSizes(items, fetchSizes);
 
   // With the AI: only analysed photos are suggested (they appear as analysis runs), so the cruder
   // shape rule never shows wrong suggestions that then disappear. Without it: shape rule only.

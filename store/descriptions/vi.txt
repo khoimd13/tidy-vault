@@ -1,0 +1,22 @@
+Google Photos bị đầy, hết dung lượng? Vault Tidy tìm những ảnh bạn không cần để bạn giải phóng dung lượng Google mà không sợ mất kỷ niệm. Vault Tidy không bao giờ tự xóa ảnh: bạn là người quyết định.
+
+DỌN DẸP NHỮNG GÌ
+• Ảnh trùng lặp, ảnh gần giống nhau: giữ lại tấm nét nhất
+• Ảnh chụp màn hình, kể cả trang mua sắm và tin nhắn
+• Ảnh mờ, ảnh tối, ảnh chụp nhầm
+• Ảnh meme, hóa đơn, giấy tờ
+• Video dài, video quá ngắn và video quay màn hình
+
+CÁCH DÙNG
+1. Mở Google Photos trên máy tính và bấm biểu tượng Vault Tidy.
+2. Bấm "Tìm gợi ý". AI sẽ gom ảnh rác thành từng nhóm.
+3. Bỏ chọn những ảnh bạn muốn giữ.
+4. Gom phần còn lại vào một album riêng tư (beta), rồi tự chọn tất cả và xóa. Không phải lọc từng tấm.
+
+RIÊNG TƯ VÀ MIỄN PHÍ
+AI chạy ngay trên máy tính của bạn. Ảnh không bị tải lên đâu cả. Không cần tài khoản, không quảng cáo, không có bản trả phí.
+
+LƯU Ý
+Chạy trên Chrome máy tính, không chạy trên điện thoại. Tải về hơi nặng vì AI nằm sẵn bên trong.
+
+Vault Tidy là công cụ độc lập giúp dọn dẹp Google Photos, không phải sản phẩm của Google.

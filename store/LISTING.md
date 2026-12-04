@@ -73,79 +73,14 @@ package. All of them fit the limits (checked by character count, not bytes).
 
 ### Description
 
-The description is plain text: the Store does not render Markdown, but it keeps line breaks and
-shows "•" bullets as typed. The Store limit is 16,000 characters; this is about 4,200. The first
-two lines are what visitors see before "Read more", so they carry the main promise. Paste
-everything between the lines:
+One plain-text file per listing language in [descriptions/](descriptions/). Pick the language under
+"Current editing language" in the dashboard, paste the file, save the draft, then do the next one.
 
-```text
-Free up Google storage without the fear of losing a memory. Vault Tidy finds the clutter in your Google Photos library (screenshots, near-duplicate photos, blurry shots, receipts, memes and accidental videos) and lets you decide. It never deletes anything.
+They are short on purpose and built around phrases from Google's search suggestions (4 December 2026),
+such as "google photos storage full" and "duplicate photos". "Google" appears at most 5 times in each.
 
-An AI model runs on your own computer, so your photos are never uploaded anywhere. Free, no account, no ads.
-
-WHAT IT FINDS
-• Screenshots: chats, shopping pages, product ads, tickets, settings screens
-• Near-duplicates: bursts and repeated shots taken minutes apart. The sharpest one stays; the rest are suggested
-• Blurry, dark or empty photos: measured by sharpness, brightness and contrast
-• Receipts and documents, whiteboards and notes
-• Memes and forwarded images
-• Accidental shots: pocket photos, floors and ceilings
-• Videos: clips of 3 seconds or less, screen recordings, and long videos (never ticked for you, because they are often precious)
-
-HOW IT WORKS
-1. Open photos.google.com and click the Vault Tidy icon. A side panel opens next to your photos.
-2. Click "Find suggestions". Vault Tidy scrolls through whatever the page is showing: your whole library, a search or an album.
-3. Suggestions appear in groups, with the reason for each one ("looks like a screenshot of a chat conversation", "only 2 seconds long", "very similar to a photo taken the same day"). The ones suggested to remove come first, then others you could also remove.
-4. Review a group. "Suggested to remove" starts ticked; untick anything you want to keep. Or go one by one with the keyboard: → clutter, ← keep.
-5. Your cleanup list shows how much space you could free. Copy the links, export a CSV, or let Vault Tidy put the photos into one new private album (beta), then delete them yourself in Google Photos in a few clicks.
-
-Later scans only read photos added since last time, and photos already analysed are never analysed again.
-
-PRIVATE BY DESIGN
-• The AI model (CLIP) is bundled inside the extension and runs on your computer, on the GPU when available
-• No servers, no accounts, no analytics, no ads. Nothing is sent to the developer or anyone else
-• Results are stored only on your computer. "Clear local data" or uninstalling removes them
-• Only works on photos.google.com, and only reads what your own browser tab shows
-• Open source (MIT licence)
-
-SAFE BY DESIGN
-• Vault Tidy never deletes, edits or shares a photo. You make every decision
-• Keep, Add to cleanup list and Remove all have Undo
-• The one optional change it can make is creating a private "to remove" album, and only when you confirm
-
-ALSO
-• Exact sizes: shows how much each suggestion counts against your Google storage, where Google provides it
-• Careful with people: photos that clearly show a face are never ticked for you and come last (except near-duplicates)
-• Learns from you: photos nearly identical to ones you kept stop being suggested
-• Plays videos inside the panel, so you can check a clip before deciding
-• Results are kept apart for each Google account
-• Optional monthly reminder (off by default)
-• Interface in 12 languages: English, Tiếng Việt, ไทย, Bahasa Indonesia, 简体中文, 日本語, 한국어, Русский, Deutsch, Français, Español, Português
-
-FAQ
-Does Vault Tidy delete my photos?
-No. It only suggests. You delete photos yourself, and deleted photos stay in the trash for 60 days.
-
-Are my photos uploaded?
-No. The AI model ships inside the extension and runs on your computer. Vault Tidy has no server.
-
-Why is the download large?
-The AI model (about 150 MB) is included so that nothing is ever downloaded or sent at run time.
-
-Does it work if my Google account is not in English?
-Yes. Reading photo dates (used for date ranges and near-duplicates) currently needs the photos site set to English or Vietnamese; everything else works in any language.
-
-Is it free?
-Yes, completely: no trial, no premium version, no ads.
-
-Does it work on phones?
-No. Chrome extensions run on desktop Chrome (Windows, macOS, Linux, ChromeOS).
-
-Vault Tidy is an independent project. It is not made, affiliated with, endorsed or sponsored by Google. Google Photos is a trademark of Google LLC.
-
-Privacy policy: https://github.com/khoimd13/tidy-vault/blob/main/PRIVACY.md
-Questions and bug reports: https://github.com/khoimd13/tidy-vault/issues
-```
+These texts are for **0.14.2 and later**. The ones submitted on 4 December 2026 also say that finding
+duplicates needs Google Photos in English or Vietnamese, which is true up to 0.14.1.
 
 ### Category, language and links
 
@@ -279,4 +214,4 @@ It must stay reachable without signing in; it was (HTTP 200) on 25 November 2026
 | Account email read and stored locally                    | `readAccount` in `src/source/googlePhotosApi.ts`, `src/ui/lib/accounts.ts`                                            |
 | Undo on Keep, Add and Remove all                         | Review and Cleanup screens in `src/ui/sidepanel/screens/`                                                             |
 | 12 languages                                             | `src/ui/locales/index.ts`                                                                                             |
-| Dates only read in English and Vietnamese                | README "Known limits"                                                                                                 |
+| Near-duplicates found in every language                  | `src/suggest/dates.ts`, `parseSizes` in `src/source/googlePhotosApi.ts`                                               |

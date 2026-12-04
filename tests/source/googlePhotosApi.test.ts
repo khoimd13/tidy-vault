@@ -128,18 +128,37 @@ describe('exact sizes (read-only)', () => {
   /** A batch media-info reply row: [key, [.. index 9 = size .., [takesUpSpace, spaceTaken, quality]]]. */
   const row = (key: string, size: number, taken: number) => {
     const info: unknown[] = new Array<unknown>(12).fill(null);
+    info[6] = 1761565838103;
+    info[7] = 10_800_000;
     info[9] = size;
     info[11] = [1, taken, 2];
     return [key, info];
   };
 
-  it('parses size and space taken per photo', () => {
+  it('parses size, space taken and local time per photo', () => {
+    const takenTs = Date.UTC(2025, 9, 27, 14, 50, 38, 103);
     const sizes = parseSizes([
       [null, [row('AF1QipA0000001', 3_200_000, 3_200_000), row('AF1QipB0000001', 2_000_000, 0)]],
     ]);
-    expect(sizes.get('AF1QipA0000001')).toEqual({ size: 3_200_000, spaceTaken: 3_200_000 });
-    expect(sizes.get('AF1QipB0000001')).toEqual({ size: 2_000_000, spaceTaken: 0 });
+    expect(sizes.get('AF1QipA0000001')).toEqual({
+      size: 3_200_000,
+      spaceTaken: 3_200_000,
+      takenTs,
+    });
+    expect(sizes.get('AF1QipB0000001')).toEqual({
+      size: 2_000_000,
+      spaceTaken: 0,
+      takenTs,
+    });
     expect(parseSizes(null).size).toBe(0);
+  });
+
+  it('leaves the time out when Google sends something else there', () => {
+    const bad = row('AF1QipA0000001', 1, 1) as [string, unknown[]];
+    for (const value of [null, 'x', 1e18]) {
+      bad[1][6] = value;
+      expect(parseSizes([[null, [bad]]]).get('AF1QipA0000001')?.takenTs).toBeNull();
+    }
   });
 
   it('asks in batches of 100 and only ever reads', async () => {

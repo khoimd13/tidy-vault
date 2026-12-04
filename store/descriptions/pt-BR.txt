@@ -1,0 +1,22 @@
+Google Fotos cheio? O Vault Tidy encontra as fotos de que você não precisa para ajudar a liberar espaço no Google sem perder lembranças. Ele nunca apaga nada: quem decide é você.
+
+O QUE DÁ PARA LIMPAR
+• Capturas de tela, inclusive de lojas e conversas
+• Fotos duplicadas e parecidas: a mais nítida fica
+• Fotos borradas, escuras ou tiradas sem querer
+• Memes, recibos e documentos
+• Vídeos longos, clipes muito curtos e gravações de tela
+
+COMO FUNCIONA
+1. Abra o Google Fotos no computador e clique no ícone do Vault Tidy.
+2. Clique em "Encontrar sugestões". A IA separa em grupos o que está sobrando.
+3. Desmarque o que quiser manter.
+4. Coloque o resto em um álbum particular (beta), selecione tudo e exclua você mesmo. Não precisa mais escolher foto por foto.
+
+PRIVADO E GRÁTIS
+A IA roda no seu próprio computador. Suas fotos nunca são enviadas para outro lugar. Sem conta, sem anúncios e sem versão paga.
+
+BOM SABER
+Funciona no Chrome para computador, não no celular. O download é grande porque a IA já vem incluída.
+
+O Vault Tidy é uma ferramenta independente para limpar fotos. Não é feito nem endossado pelo Google.

@@ -2,7 +2,7 @@
  * Dev-only fake of the extension APIs the side panel uses, so the UI can be reviewed in a normal
  * browser tab with fake photos. Never bundled into the extension.
  */
-import type { ContentToPanel, PanelToContent } from '../src/shared/messages';
+import type { ContentToPanel, PanelResponse, PanelToContent } from '../src/shared/messages';
 import type { PhotoItem, ScanState } from '../src/shared/types';
 
 type Listener = (msg: unknown, sender: { tab?: { id?: number } }) => void;
@@ -241,9 +241,10 @@ async function respond(msg: PanelToContent) {
   }
   if (msg.type === 'sizes/fetch') {
     // Pretend Google knows the size of every other photo (to show partly-exact totals).
-    const sizes: Record<string, { size: number; spaceTaken: number }> = {};
+    const sizes: NonNullable<PanelResponse['sizes']> = {};
     msg.mediaKeys.forEach((id, i) => {
-      if (i % 2 === 0) sizes[id] = { size: 1_800_000 + i * 1000, spaceTaken: 1_800_000 + i * 1000 };
+      const size = 1_800_000 + i * 1000;
+      if (i % 2 === 0) sizes[id] = { size, spaceTaken: size, takenTs: null };
     });
     return { ...base, sizes };
   }
